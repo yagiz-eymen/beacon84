@@ -1,4 +1,4 @@
-# AEMG 84-Byte v2 Zero-Trust Wire Protocol Specification
+# Beacon84 84-Byte v2 Zero-Trust Wire Protocol Specification
 
 **Status:** Open Specification (Apache-2.0)  
 **Frame Size:** Fixed **84 bytes** (`big-endian` network byte order)  
@@ -32,8 +32,8 @@
 Intermediate relays forward packets without holding any decryption or authentication key. To let a relay increment `hop_count` without breaking the sender's `HMAC-SHA256` tag:
 
 1. **Key Separation:** Derive two domain-separated subkeys from the master secret:
-   - `K_enc = SHA256(master_key || "AEMG-v2-ENC")`
-   - `K_mac = SHA256(master_key || "AEMG-v2-MAC")`
+   - `K_enc = SHA256(master_key || "Beacon84-v2-ENC")`
+   - `K_mac = SHA256(master_key || "Beacon84-v2-MAC")`
 2. **Encryption (CTR-SHA256 prototype profile):**
    - Nonce context = `version_flags (1B) || ephemeral_sender_id (8B) || timestamp_sec (4B)` (13 bytes).
    - Generate 54-byte keystream via `SHA256(K_enc || nonce || block_index_u8)` for blocks `0` and `1` (truncated to 54 B).

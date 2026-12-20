@@ -1,6 +1,6 @@
 ---
 name: Open Collaboration / RFC Feedback
-about: Propose improvements, share RF/field feedback, or discuss adapting AEMG for disaster response
+about: Propose improvements, share RF/field feedback, or discuss adapting Beacon84 for disaster response
 title: "[RFC Feedback] "
 labels: discussion
 assignees: ""

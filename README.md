@@ -1,18 +1,18 @@
-# Android Emergency Mesh Gateway (AEMG)
+<p align="center">
+  <img src="assets/beacon84-logo.svg" alt="Beacon84 — Zero-Trust 84-Byte Emergency Mesh Protocol" width="540" />
+</p>
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Type: Open Architecture & RFC](https://img.shields.io/badge/Type-Open%20Architecture%20%26%20RFC-0e7490.svg)](docs/RFC_AEMG_ARCHITECTURE_EN.md)
-[![Protocol: 84--Byte Zero--Trust E2EE](https://img.shields.io/badge/Wire%20Protocol-84--Byte%20v2%20E2EE-15803d.svg)](docs/WIRE_PROTOCOL_84B_SPEC.md)
-[![Hardware Matrix: Phones, Vehicles & IoT](https://img.shields.io/badge/Hardware-Chipset%20Offload%20Matrix-b45309.svg)](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md)
-[![Contributions: Welcome](https://img.shields.io/badge/Contributions-Welcome-7e22ce.svg)](CONTRIBUTING.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" /></a>
+  <a href="docs/RFC_BEACON84_ARCHITECTURE_EN.md"><img src="https://img.shields.io/badge/Type-Open%20Architecture%20%26%20RFC-0e7490.svg" alt="Type: Open Architecture & RFC" /></a>
+  <a href="docs/WIRE_PROTOCOL_84B_SPEC.md"><img src="https://img.shields.io/badge/Wire%20Protocol-84--Byte%20v2%20E2EE-15803d.svg" alt="Wire Protocol: 84-Byte v2 E2EE" /></a>
+  <a href="docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md"><img src="https://img.shields.io/badge/Hardware-Chipset%20Offload%20Matrix-b45309.svg" alt="Hardware Matrix: Phones, Vehicles & IoT" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributions-Welcome-7e22ce.svg" alt="Contributions: Welcome" /></a>
+</p>
 
-> **An open, zero-hardware architecture proposal & engineering RFC** for turning everyday smartphones, **parked connected vehicles (`112 eCall / TCU`)**, and **battery-backed street IoT (shared e-scooters & solar municipal nodes)** into a self-healing, zero-trust emergency mesh network during post-earthquake cellular collapse.
->
-> **Why NO home/office PC relays?** Destructive earthquakes knock out grid power immediately; wall-powered fiber ONTs and Wi-Fi routers die without UPS backup (which ~99% of homes lack), and strangers cannot join WPA2/WPA3 home networks. AEMG explicitly excludes grid-dependent home PCs and home appliances, relying strictly on **battery-backed outdoor nodes** already parked outside residential buildings.
->
-> **Scope notice:** This repository intentionally publishes **only the open concept, architecture RFC, chipset offload matrix, wire-protocol specification, and collaboration notes** under **Apache-2.0**—without a website or binary bundle—so engineers, disaster-response teams, researchers, and OS/automotive platform developers can review, critique, cite, and build upon the idea freely.
+> **An open, zero-hardware emergency mesh protocol** turning everyday smartphones, **parked connected vehicles (`112 eCall / TCU`)**, and **battery-backed street IoT (shared e-scooters & solar municipal nodes)** into a self-healing, zero-trust emergency network during post-earthquake cellular collapse.
 
-**Quick Navigation:** [English Overview](#1-why-networks-collapse-in-the-golden-72-hours) · [Architecture RFC (EN)](docs/RFC_AEMG_ARCHITECTURE_EN.md) · [Chipset Matrix (EN/TR)](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [84-Byte Wire Spec](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Türkçe Özet](#6-turkce-proje-fikri-mimari-ozet-ve-acik-cagri) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [Contribute](CONTRIBUTING.md)
+**Quick Navigation:** [English Overview](#1-why-networks-collapse-in-the-golden-72-hours) · [Architecture RFC (EN)](docs/RFC_BEACON84_ARCHITECTURE_EN.md) · [Chipset Matrix (EN/TR)](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [84-Byte Wire Spec](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Türkçe Özet](#6-turkce-proje-ozeti-ve-acik-cagri) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [Contribute](CONTRIBUTING.md)
 
 ---
 
@@ -31,7 +31,7 @@ Medical disaster literature (WHO, FEMA, UN INSARAG, **Macintyre et al., 2006**) 
 
 ---
 
-## 2. The Core Idea: AEMG in Six Pillars
+## 2. The Core Idea: Beacon84 in Six Pillars
 
 1. **OS Cellular Radio Diet (Level 2/3 Only):** After a verified high-magnitude seismic trigger, OS/Play Services/OEM firmware throttles redundant cellular reconnection storms on leaf devices (keeping native `112`/`911` emergency voice untouched) and shifts check-ins onto short-range `BLE 5.0 Coded PHY` / `Wi-Fi Aware`. *(Honest boundary: a standard Level 1 Play Store APK cannot suppress baseband RRC storms.)*
 2. **20-Byte End-to-End Liveness Probe:** Candidate gateways (phones, vehicles, and street IoT alike) test *true cloud reachability*, not just RF signal bars, eliminating fiber-cut "zombie towers".
@@ -73,14 +73,14 @@ Where `w_veh = 40` (parked connected vehicle TCU with external roof shark-fin MI
 
 ## 3. Prior Art & Competitive Gap Matrix
 
-| System / Standard | Mechanism | Primary Strength | Gap Closed by AEMG |
+| System / Standard | Mechanism | Primary Strength | Gap Closed by Beacon84 |
 | :--- | :--- | :--- | :--- |
 | **3GPP ProSe / U2N Relay** (Rel-13..18) | `PC5` sidelink relay UE | Standardized public-safety telecom spec | Requires carrier-core & modem support; no cross-carrier bridging or parked vehicle/e-scooter relays |
 | **`00000JAPAN`** | Carriers unlock public Wi-Fi SSID | Zero-config hotspot access | Street APs only; unencrypted; lacks QoS filtering |
 | **Serval Mesh / Bridgefy** | App-level BLE / Wi-Fi Direct mesh | Field-proven off-grid messaging | Cold-start problem; cannot suppress OS RRC storms |
 | **Project OWL / Meshtastic** | Dedicated solar LoRa hardware mesh | Kilometer-scale off-grid range | Requires external LoRa radios not carried by civilians |
 | **Android Satellite SOS (NTN)** | Direct-to-satellite emergency flow | Works with 100% terrestrial outage | Fails indoors/under rubble; third-party HTTP batching unavailable today |
-| **AEMG (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
+| **Beacon84 (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
 
 ---
 
@@ -88,7 +88,7 @@ Where `w_veh = 40` (parked connected vehicle TCU with external roof shark-fin MI
 
 Evaluated over a `1200m × 1200m` contiguous 16-block urban neighborhood (`200` Android phones with **`65%` indoor / `35%` outdoor** night-quake distribution, concrete-attenuated BLE `45–65m` indoors vs `95–185m` outdoors, `12` parked vehicles `210m` BLE / `+18%` MIMO tower reach, `8` battery street IoT `140m` BLE, `0` home PCs, `9` towers across `3` carriers, equal RF physics & fair Baseline NTN, `4%` per-hop loss, liveness-probe RRC accounting for *all* gateways, and tick-`12` failover killing `50%` of phone GWs + `10%` of street GWs):
 
-| Metric | Traditional Cellular (Baseline) | AEMG (Proposed) | Improvement |
+| Metric | Traditional Cellular (Baseline) | Beacon84 (Proposed) | Improvement |
 | :--- | :---: | :---: | :---: |
 | **Overall SOS / Check-in Delivery** | `31.86%` (SD `14.60`) | **`88.78%`** (SD `14.71`) | **`+56.92 pp`** (Welch `t=12.280`, Paired `t=23.442`, Wilcoxon `W=0`, `p < 0.0001`) |
 | **Primary SOS Delivery** | `32.12%` | **`90.25%`** | **`+58.13 pp`** |
@@ -102,7 +102,7 @@ Evaluated over a `1200m × 1200m` contiguous 16-block urban neighborhood (`200` 
 
 **Street Relay Ablation (`0 → 30` nodes):** With `0` vehicles/IoT, delivery is `83.45%` and civilian phones carry `224.15` gateway packets/run. With `12 vehicles + 8 street IoT`, delivery rises to **`88.78%`** (`89.23%` at `18+12`) while offloading **`54%–59%`** of gateway battery load from civilian phones (`224.15 → 102.65 / 91.45`).
 
-Full details: [`docs/RFC_AEMG_ARCHITECTURE_EN.md`](docs/RFC_AEMG_ARCHITECTURE_EN.md) · [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md).
+Full details: [`docs/RFC_BEACON84_ARCHITECTURE_EN.md`](docs/RFC_BEACON84_ARCHITECTURE_EN.md) · [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md).
 
 ---
 
@@ -117,21 +117,20 @@ Open an issue using our [Open Collaboration template](.github/ISSUE_TEMPLATE/ope
 
 ---
 
-## 6. Türkçe Proje Fikri, Mimari Özet ve Açık Çağrı
+## 6. Türkçe Proje Özeti ve Açık Çağrı
 
-Bu depo **yalnızca proje fikrini, açık mimari RFC dokümanlarını, donanım çip matrisini ve 84-byte paket standardını** **Apache-2.0** lisansı altında paylaşır (web arayüzü veya derlenmiş ikili dosyalar eklenmemiştir).
+**Beacon84**, yıkıcı depremler sonrasında çöken hücresel haberleşmeyi ek donanım gerektirmeden ayağa kaldırmak için tasarlanmış **açık, sıfır-güven (`84-byte`) bir acil durum mesh protokolüdür**. Yalnızca kendi bataryasına sahip mevcut dış mekan ve mobil donanımları birleştirir:
 
-### Neden Ev PC Rölesi Çıkarıldı?
-Büyük depremlerde şebeke elektriği ilk saniyede kesilir; evdeki fiber ONT kutusu ve Wi-Fi modem %99 UPS olmadan kapandığı için laptop bataryası olsa bile internet anında gider ve sokaktaki yabancılar şifreli ev ağına bağlanamaz. Bunun yerine AEMG yalnızca **bina dışında park halinde duran, yüksek kapasiteli bataryalı mevcut donanımları** kullanır:
+- **Akıllı Telefonlar:** Kısa menzilli `BLE 5.0 Coded PHY` / `Wi-Fi Aware` röle zinciri ve işletim sistemi düzeyinde sinyalizasyon kontrolü (`Radio Diet`, `112` sesli arama açık).
 - **Park Halindeki Bağlı Araçlar (`VEHICLE_TCU`):** Zorunlu `112 eCall` hücresel modemi, tavan üstü *shark-fin* MIMO anten (`+18%` kule menzili), `12V / EV` batarya ve park halinde uyanık `BLE 5.x` dijital anahtar çipi.
 - **Bataryalı Sokak IoT Cihazları (`STREET_IOT`):** Paylaşımlı e-scooter filoları (`nRF52840` BLE + `Quectel BG95/BG77` LTE-M/NB-IoT + `350–550 Wh` batarya) ve güneş panelli belediye direkleri.
 
 ### Gerçekçi Gece Depremi Bulguları (`1200m × 1200m`, `%65` bina içi, `45–65m` betonarme BLE kaçışı, `n=20`)
 - **Ulaşım Oranı:** `%31.86 → %88.78` (**`+56.92 puan`**, `p < 0.0001`; Birincil SOS **`%90.25`**)
 - **Tepe / Toplam RRC Yükü:** `44.40 → 13.25` (**`-%70.16`**) · `723.75 → 97.40` (**`-%86.54`**, `26.70` canlılık yoklaması dahil) · Aşırı yük adımı **`14.30 → 0.00`**
-- **Kanal Dağılımı (`249.95` pkt/koşum):** Araç TCU **`121.25`** (%48.5!) + Telefon GW **`102.65`** + Sokak IoT **`16.00`** + Uydu NTN **`10.05`** (sıfır çift sayım)
+- **Kanal Dağılımı (`249.95` pkt/koşum):** Araç TCU **`121.25`** (%48.5) + Telefon GW **`102.65`** + Sokak IoT **`16.00`** + Uydu NTN **`10.05`** (sıfır çift sayım)
 
-Ayrıntılı Türkçe rehber: [`docs/CONCEPT_AND_ARCHITECTURE_TR.md`](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · Çip listesi: [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md).
+Ayrıntılı Türkçe rehber: [`docs/CONCEPT_AND_ARCHITECTURE_TR.md`](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · Çip listesi: [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · Katkı ve iş birliği için: [Open Collaboration şablonu](.github/ISSUE_TEMPLATE/open_collaboration.md).
 
 ---
 
@@ -143,8 +142,10 @@ Ayrıntılı Türkçe rehber: [`docs/CONCEPT_AND_ARCHITECTURE_TR.md`](docs/CONCE
 ├── CITATION.cff                                 # Native GitHub citation metadata
 ├── CONTRIBUTING.md                              # How to propose improvements or collaborate
 ├── README.md                                    # Bilingual (EN/TR) open concept hub
+├── assets/
+│   └── beacon84-logo.svg                        # Beacon84 vector logo (dark/light friendly)
 ├── docs/
-│   ├── RFC_AEMG_ARCHITECTURE_EN.md              # Full English Engineering Design Doc / RFC
+│   ├── RFC_BEACON84_ARCHITECTURE_EN.md          # Full English Engineering Design Doc / RFC
 │   ├── CONCEPT_AND_ARCHITECTURE_TR.md           # Full Turkish Concept & Architecture Guide
 │   ├── HARDWARE_CHIPSET_OFFLOAD_MATRIX.md       # Smartphone, Automotive & Street IoT Chip Matrix
 │   └── WIRE_PROTOCOL_84B_SPEC.md                # 84-byte v2 Encrypt-then-MAC Wire Spec

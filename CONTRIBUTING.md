@@ -1,6 +1,6 @@
-# Contributing to AEMG (Open Architecture & RFC)
+# Contributing to Beacon84 (Open Architecture & RFC)
 
-Thank you for exploring **Android Emergency Mesh Gateway (AEMG)**! This repository is an open, Apache-2.0 licensed architecture proposal and engineering RFC—anyone is welcome to critique, extend, benchmark, or adapt it for humanitarian, academic, or OS-level work.
+Thank you for exploring **Beacon84**! This repository is an open, Apache-2.0 licensed architecture proposal and engineering RFC—anyone is welcome to critique, extend, benchmark, or adapt it for humanitarian, academic, or OS-level work.
 
 ## Ways You Can Help
 

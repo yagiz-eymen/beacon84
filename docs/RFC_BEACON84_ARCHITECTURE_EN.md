@@ -1,4 +1,4 @@
-# Design Doc / RFC: Android Emergency Mesh Gateway (AEMG)
+# Design Doc / RFC: Beacon84 — Zero-Trust 84-Byte Emergency Mesh Protocol
 
 **Title:** Self-Healing Post-Earthquake Cellular Offloading via Dynamic Smartphones, Parked Connected Vehicles & Battery-Backed Street IoT Relays  
 **Target Ecosystem:** Mobile OS Crisis Response, Seismic Early-Warning Systems (AEAS), Short-Range Discovery (`BLE 5.0 Coded PHY` / `Wi-Fi Aware`), Automotive Telematics (`112 eCall / TCU / AAOS`), Street IoT (`LTE-M / NB-IoT`), Phase-3 Satellite NTN  
@@ -14,11 +14,11 @@ Major earthquakes routinely trigger a dual failure in terrestrial mobile communi
 1. **Physical & Asymmetric Outages:** Power loss, generator exhaustion, or severed fiber backhaul take down subsets of cell towers—often disabling one carrier on a block while another carrier remains operational nearby.
 2. **RACH / RRC Signaling Storms:** Immediately after a seismic event, millions of devices simultaneously attempt radio channel acquisition (`RACH` preambles and `RRC` connections) to send short check-in messages or initiate voice calls. Surviving base stations collapse at the control plane long before raw data bandwidth is exhausted.
 
-**Design Pruning — Why Home/Office PC Relays & Home IoT Were Eliminated:** In destructive earthquakes, utility power fails almost instantly. Laptops may retain battery, but wall-powered fiber ONTs and Wi-Fi routers (and smart home appliances/plugs) die immediately without UPS backup, and strangers cannot authenticate to WPA2/WPA3 home networks. AEMG therefore relies exclusively on **battery-backed outdoor assets** parked directly outside residential blocks:
+**Outdoor Battery-Backed Relay Architecture:** Beacon84 relies exclusively on **battery-autonomous nodes** that remain operational during municipal grid blackouts:
 - **Parked Connected Vehicles (`VEHICLE_TCU`):** Mandatory `112 eCall` / TCU telematics (`Qualcomm SA415M/SA515M/SA525M`), domestic localized eUICC carrier profiles (e.g., BTK-compliant in Turkey), external roof **shark-fin MIMO antennas** (`+6..+12 dB`, modeled conservatively as `+18%` tower reach), parked low-power BLE (`NXP KW45 / NCJ29D6` Digital Key), and `12V (600–960 Wh)` / `EV (50–88 kWh)` batteries.
 - **Battery-Backed Street IoT (`STREET_IOT`):** Shared e-scooters (`Nordic nRF52840` BLE + `Quectel BG95/BG77` LTE-M/NB-IoT + `350–550 Wh` lithium packs) and solar municipal nodes.
 
-In an unbiased 20-run Monte Carlo night-quake simulation (`1200m × 1200m`, 16 contiguous blocks, `200` Android devices with **`65%` indoor / `35%` outdoor** distribution, concrete-attenuated BLE escape ranges `45m` Budget / `65m` Coded PHY indoors vs `95–185m` outdoors, `12` parked vehicles, `8` street IoT nodes, `0` home PCs, `9` towers across `3` carriers, unified cellular RF physics, fair Baseline Satellite NTN at `8%` outdoor flagships, `4%` per-hop loss + ARQ, liveness-probe RRC accounting for *all* cellular gateway types, and mid-event failover killing `50%` of phone GWs + `10%` of street GWs at tick `12/30`):
+In an unbiased 20-run Monte Carlo night-quake simulation (`1200m × 1200m`, 16 contiguous blocks, `200` Android devices with **`65%` indoor / `35%` outdoor** distribution, concrete-attenuated BLE escape ranges `45m` Budget / `65m` Coded PHY indoors vs `95–185m` outdoors, `12` parked vehicles, `8` street IoT nodes, `9` towers across `3` carriers, unified cellular RF physics, fair Baseline Satellite NTN at `8%` outdoor flagships, `4%` per-hop loss + ARQ, liveness-probe RRC accounting for *all* cellular gateway types, and mid-event failover killing `50%` of phone GWs + `10%` of street GWs at tick `12/30`):
 - Delivery rose from **`31.86%` (`SD = 14.60`) to `88.78%` (`SD = 14.71`)** (`+56.92 pp`, Welch `t = 12.280`, `df = 38.0`, `p = 8.459e-15`, 95% CI `±9.38 pp`; Paired `t = 23.442`, `p = 1.744e-15`, 95% CI `±5.08 pp`; Wilcoxon `W = 0, p = 1.907e-6`).
 - Primary SOS delivery rose from **`32.12%` to `90.25%`**.
 - Peak concurrent RRC requests per tick fell **`70.16%`** (`44.40` down to `13.25`, Welch `t = 10.431`, `p = 1.619e-9`, 95% CI `±6.23`).
@@ -39,14 +39,14 @@ In an unbiased 20-run Monte Carlo night-quake simulation (`1200m × 1200m`, 16 c
 
 ## 3. Prior Art & Competitive Gap Analysis
 
-| Initiative / Standard | Mechanism | Primary Strength | Critical Gap Closed by AEMG |
+| Initiative / Standard | Mechanism | Primary Strength | Critical Gap Closed by Beacon84 |
 | :--- | :--- | :--- | :--- |
 | **3GPP ProSe / UE-to-Network (U2N) Relay** (Rel-13..18) | `Remote UE` connects to `Relay UE` over cellular Sidelink (`PC5`) | Standardized telecom architecture | Requires carrier-core & modem support; does **not** bridge across competing commercial carriers or leverage parked cars/e-scooters |
 | **`00000JAPAN`** | Carriers unlock public Wi-Fi SSID | Zero-config hotspot access | Public APs only; unencrypted; lacks QoS filtering |
 | **Serval Mesh / Bridgefy** | App-level BLE / Wi-Fi Direct mesh | Field-proven off-grid messaging | Cold-start problem; cannot suppress OS cellular signaling storms |
 | **Project OWL / Meshtastic** | Dedicated solar/LoRa hardware mesh | Kilometer-scale off-grid range | Requires external LoRa radios not carried by civilians |
 | **Direct-to-Satellite SOS (NTN)** | Direct satellite emergency flow | Works with 100% terrestrial outage | Fails indoors/under rubble; third-party HTTP batching unavailable today (Phase-3 OS-only fallback) |
-| **AEMG (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
+| **Beacon84 (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
 
 ---
 
@@ -116,7 +116,7 @@ $$S = w_{\text{veh}} \cdot I_{\text{veh}} + w_{\text{iot}} \cdot I_{\text{iot}} 
 See [`WIRE_PROTOCOL_84B_SPEC.md`](WIRE_PROTOCOL_84B_SPEC.md) for byte layout and `raw[9] & 0xF0` hop-masking invariant.
 
 - **Traditional Cellular:** `35 users × 1 RRC connection = 35 RRC setups`.
-- **AEMG Batching:** `35 × 84 B = 2,940 B (~2.9 KB) + small batch header = 1 RRC setup` (~97% local control-plane reduction per cluster).
+- **Beacon84 Batching:** `35 × 84 B = 2,940 B (~2.9 KB) + small batch header = 1 RRC setup` (~97% local control-plane reduction per cluster).
 - **Budget BLE 4.2 Fallback:** On chips lacking `Extended Advertising`, the 84-byte frame splits into `4 × 21B` legacy advertising chunks with sequence tags.
 
 ---
@@ -131,7 +131,7 @@ See [`WIRE_PROTOCOL_84B_SPEC.md`](WIRE_PROTOCOL_84B_SPEC.md) for byte layout and
 
 ## 8. Empirical Night-Quake Simulation Results (`n = 20`, `seed = 42`)
 
-| Metric | Traditional Cellular (Baseline) | AEMG (Proposed) | Delta / Improvement |
+| Metric | Traditional Cellular (Baseline) | Beacon84 (Proposed) | Delta / Improvement |
 | :--- | :---: | :---: | :---: |
 | **Overall SOS/Check-in Delivery Rate** | `31.86%` (SD `14.60`) | **`88.78%`** (SD `14.71`) | **`+56.92 pp`** (Welch `t=12.280`, Paired `t=23.442`, Wilcoxon `W=0`, `p < 0.0001`) |
 | **Primary SOS Delivery Rate** | `32.12%` | **`90.25%`** | **`+58.13 pp`** |
@@ -147,7 +147,7 @@ See [`WIRE_PROTOCOL_84B_SPEC.md`](WIRE_PROTOCOL_84B_SPEC.md) for byte layout and
 
 ### Street Relay Ablation (`vehicles + street IoT`, `seed = 42, n = 20`)
 
-| Vehicles + Street IoT | Total Street Relays | AEMG Delivery | Vehicle Pkts | IoT Pkts | Phone GW Pkts | Sat NTN Pkts | Avg Hops |
+| Vehicles + Street IoT | Total Street Relays | Beacon84 Delivery | Vehicle Pkts | IoT Pkts | Phone GW Pkts | Sat NTN Pkts | Avg Hops |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `0 + 0` | `0` | `83.45%` | `0.00` | `0.00` | `224.15` | `10.60` | `2.12` |
 | `6 + 4` | `10` | `85.48%` | `86.90` | `7.65` | `136.20` | `9.70` | `2.04` |

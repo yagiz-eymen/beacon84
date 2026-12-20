@@ -1,7 +1,8 @@
-Android Emergency Mesh Gateway (AEMG) — Open Architecture & Engineering RFC
+Beacon84 — Zero-Trust 84-Byte Emergency Mesh Protocol (Open Architecture & RFC)
 Copyright 2026 yagiz-eymen
 
-Original concept, hybrid smartphone + fixed-PC emergency gateway election architecture,
-OS cellular signaling suppression ("Radio Diet") model, and 84-byte v2 Encrypt-then-MAC
-zero-trust mesh wire specification originated at:
+Original concept, hybrid smartphone, parked connected vehicle (112 eCall/TCU), and
+battery-backed street IoT emergency gateway election architecture, OS cellular signaling
+suppression ("Radio Diet") model, and 84-byte v2 Encrypt-then-MAC zero-trust mesh wire
+specification originated at:
 https://github.com/yagiz-eymen/android-emergency-mesh-gateway

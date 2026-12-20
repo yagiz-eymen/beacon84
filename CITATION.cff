@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you reference this open architecture, RFC, or 84-byte wire protocol in research or disaster-response software, please cite it using the metadata below."
-title: "Android Emergency Mesh Gateway (AEMG): Self-Healing Post-Earthquake Mesh via Smartphones, Connected Vehicles & Street IoT"
+title: "Beacon84: Zero-Trust 84-Byte Emergency Mesh Protocol via Smartphones, Connected Vehicles & Street IoT"
 authors:
   - alias: "yagiz-eymen"
 license: "Apache-2.0"
@@ -17,6 +17,7 @@ keywords:
   - crisis-response
   - rfc
   - zero-trust
+  - beacon84
   - connected-vehicles
   - iot
   - v2x
