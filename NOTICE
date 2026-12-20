@@ -1,0 +1,7 @@
+Android Emergency Mesh Gateway (AEMG) — Open Architecture & Engineering RFC
+Copyright 2026 yagiz-eymen
+
+Original concept, hybrid smartphone + fixed-PC emergency gateway election architecture,
+OS cellular signaling suppression ("Radio Diet") model, and 84-byte v2 Encrypt-then-MAC
+zero-trust mesh wire specification originated at:
+https://github.com/yagiz-eymen/android-emergency-mesh-gateway

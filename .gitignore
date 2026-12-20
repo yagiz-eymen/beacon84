@@ -1,0 +1,17 @@
+# Keep repository focused purely on open concept, RFC & protocol specifications
+web/
+site/
+tubitak-2204/
+dist/
+*.html
+*.css
+*.js
+*.apk
+*.zip
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp

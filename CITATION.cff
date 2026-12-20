@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you reference this open architecture, RFC, or 84-byte wire protocol in research or disaster-response software, please cite it using the metadata below."
+title: "Android Emergency Mesh Gateway (AEMG): Self-Healing Post-Earthquake Cellular Offloading Architecture & RFC"
+authors:
+  - alias: "yagiz-eymen"
+license: "Apache-2.0"
+repository-code: "https://github.com/yagiz-eymen/android-emergency-mesh-gateway"
+date-released: "2026-12-20"
+keywords:
+  - emergency-communications
+  - disaster-response
+  - mesh-network
+  - android
+  - aosp
+  - wifi-aware
+  - ble
+  - crisis-response
+  - rfc
+  - zero-trust
