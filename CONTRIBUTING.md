@@ -19,6 +19,7 @@ Thank you for exploring **Android Emergency Mesh Gateway (AEMG)**! This reposito
 
 - Open an issue using the [Open Collaboration template](.github/ISSUE_TEMPLATE/open_collaboration.md).
 - For specification edits, fork the repo, keep changes concise and well-sourced (with peer-reviewed or official regulatory references where citing real-world data), and open a Pull Request.
+- Areas of particular value include `BLE 5.0 Coded PHY` / `4×21B` fragmentation testing, automotive `112 eCall / TCU` opt-in safety review, and shared e-scooter `LTE-M` relay modeling.
 - By contributing, you agree that your contributions will be licensed under the **[Apache License, Version 2.0](LICENSE)**.
 
 ## Ground Rules

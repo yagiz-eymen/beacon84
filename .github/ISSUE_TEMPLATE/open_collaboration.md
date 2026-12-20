@@ -10,7 +10,7 @@ assignees: ""
 - [ ] OS Cellular Radio Diet / RACH-RRC backoff
 - [ ] BLE / Wi-Fi Aware / Mesh routing & battery life
 - [ ] 84-byte wire protocol / Cryptography / Privacy
-- [ ] Fixed PC relay / Satellite NTN / DTN couriers
+- [ ] Parked connected vehicle (`112 eCall / TCU`) / Street IoT (`LTE-M`) / Satellite NTN / DTN couriers
 - [ ] Disaster-response / Search-and-Rescue field adaptation
 - [ ] Documentation / Translation / Citation
 
