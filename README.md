@@ -12,7 +12,7 @@
 
 > **An open, zero-hardware emergency mesh protocol** turning everyday smartphones, **parked connected vehicles (`112 eCall / TCU`)**, and **battery-backed street IoT (shared e-scooters & solar municipal nodes)** into a self-healing, zero-trust emergency network during post-earthquake cellular collapse.
 
-**Quick Navigation:** [English Overview](#1-why-networks-collapse-in-the-golden-72-hours) · [Architecture RFC (EN)](docs/RFC_BEACON84_ARCHITECTURE_EN.md) · [Chipset Matrix (EN/TR)](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [84-Byte Wire Spec](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Türkçe Özet](#6-turkce-proje-ozeti-ve-acik-cagri) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [Contribute](CONTRIBUTING.md)
+**Quick Navigation:** [English Overview](#1-why-networks-collapse-in-the-golden-72-hours) · [Architecture RFC (EN)](docs/RFC_BEACON84_ARCHITECTURE_EN.md) · [Chipset Matrix (EN/TR)](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [84-Byte Wire Spec](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Test Vectors](test-vectors/beacon84_v2_vectors.json) · [Türkçe Özet](#6-turkce-proje-ozeti-ve-acik-cagri) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [Contribute](CONTRIBUTING.md)
 
 ---
 
@@ -68,6 +68,20 @@ flowchart TD
 $$S = w_{\text{veh}} \cdot I_{\text{veh}} + w_{\text{iot}} \cdot I_{\text{iot}} + 45 \cdot \text{RSRP}_{\text{norm}} + 0.35 \cdot B_{\%} + w_{\text{tier}} + w_{\text{sat}}$$
 
 Where `w_veh = 40` (parked connected vehicle TCU with external roof shark-fin MIMO antenna `+18%` tower reach and `12V/EV` battery), `w_iot = 20` (battery-backed e-scooter / solar street IoT), `RSRP_norm` applies *only after* the 20-byte cloud probe succeeds, `B% >= 18` preserves personal phone SOS battery life, `w_tier ∈ {18, 9, 2}` reflects smartphone modem headroom, and `w_sat = 35` enables Phase-3 outdoor Satellite-NTN fallback (`8%` of flagships).
+
+### 84-Byte v2 Wire Layout (Untrusted Hop Increment Without Keys)
+
+```text
+Offset:  0       1..8              9               10..13         14..67                 68..83
+        +-------+-----------------+---------------+--------------+----------------------+------------------+
+Field:  |ver|urg| ephemeral_id    | batt | hop*   | timestamp    | ciphertext_54        | auth_mac_16      |
+Size:   |  1 B  |      8 B        |      1 B      |     4 B      |        54 B          |      16 B        |
+        +-------+-----------------+---------------+--------------+----------------------+------------------+
+Auth:   |<------------------- HMAC-SHA256 input (byte[9] masked with & 0xF0) --------->|<- truncated tag ->|
+                                      *mutable by untrusted relays (0..15)
+```
+
+Cross-platform deterministic test vectors (including hop-increment & bitflip rejection): [`test-vectors/beacon84_v2_vectors.json`](test-vectors/beacon84_v2_vectors.json).
 
 ---
 
@@ -149,6 +163,8 @@ Ayrıntılı Türkçe rehber: [`docs/CONCEPT_AND_ARCHITECTURE_TR.md`](docs/CONCE
 │   ├── CONCEPT_AND_ARCHITECTURE_TR.md           # Full Turkish Concept & Architecture Guide
 │   ├── HARDWARE_CHIPSET_OFFLOAD_MATRIX.md       # Smartphone, Automotive & Street IoT Chip Matrix
 │   └── WIRE_PROTOCOL_84B_SPEC.md                # 84-byte v2 Encrypt-then-MAC Wire Spec
+├── test-vectors/
+│   └── beacon84_v2_vectors.json                 # Deterministic cross-platform golden test vectors
 └── .github/ISSUE_TEMPLATE/
     └── open_collaboration.md                    # Collaboration, review & research issue template
 ```

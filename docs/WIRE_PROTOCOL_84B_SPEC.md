@@ -62,3 +62,14 @@ The prototype uses symmetric domain-separated subkeys to prove cross-platform by
 - **Key Agreement & AEAD:** `X25519` ephemeral-static key exchange against the official crisis cloud public key + `HKDF-SHA256` + `ChaCha20-Poly1305` / `AES-256-GCM` (AAD = `canonical[0..13]` with `raw[9] & 0xF0`).
 - **Anti-Spam / Sybil Resistance:** Attach rate-limited hardware attestation tokens (`Play Integrity` / KeyMint) at the gateway batch layer rather than per-hop inside the 84-byte air frame.
 - **DTN Buffer Expiry:** Cache undelivered frames for a bounded TTL (e.g., 72 hours) with urgency-first eviction (`TRAPPED` > `INJURED` > `NEED_HELP` > `SAFE`).
+
+---
+
+## 4. Deterministic Golden Test Vectors
+
+Cross-platform implementers (Kotlin, Swift, Rust, C, Python, JavaScript) can validate their encoder, untrusted relay hop-increment logic, and Encrypt-then-MAC rejection path against the published golden vectors in [`../test-vectors/beacon84_v2_vectors.json`](../test-vectors/beacon84_v2_vectors.json).
+
+The vector file covers:
+1. **`trapped_istanbul_hop0_to_hop3`** — `TRAPPED` (`urgency=3`) frame forwarded across 3 untrusted relays while preserving the exact 16-byte `auth_mac`.
+2. **`safe_utf8_tr_hop0_to_hop1`** — `SAFE` (`urgency=0`) check-in containing multi-byte Turkish UTF-8 characters (`GÜVENDEYİM - AİLE İYİ`) forwarded by 1 relay.
+3. **`tamper_ciphertext_bitflip_negative`** — Vector 1 with byte index `20` XOR `0x01`; compliant receivers must fail constant-time MAC verification and drop without decrypting.

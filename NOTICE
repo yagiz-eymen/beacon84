@@ -5,4 +5,4 @@ Original concept, hybrid smartphone, parked connected vehicle (112 eCall/TCU), a
 battery-backed street IoT emergency gateway election architecture, OS cellular signaling
 suppression ("Radio Diet") model, and 84-byte v2 Encrypt-then-MAC zero-trust mesh wire
 specification originated at:
-https://github.com/yagiz-eymen/android-emergency-mesh-gateway
+https://github.com/yagiz-eymen/beacon84
