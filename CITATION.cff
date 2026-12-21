@@ -4,8 +4,9 @@ title: "Beacon84: Zero-Trust 84-Byte Emergency Mesh Protocol via Smartphones, Co
 authors:
   - alias: "yagiz-eymen"
 license: "Apache-2.0"
+version: "0.2.0-rfc"
 repository-code: "https://github.com/yagiz-eymen/beacon84"
-date-released: "2026-12-20"
+date-released: "2026-12-21"
 keywords:
   - emergency-communications
   - disaster-response
