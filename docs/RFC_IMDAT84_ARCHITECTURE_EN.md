@@ -1,10 +1,10 @@
-# Design Doc / RFC: Beacon84 — Zero-Trust 84-Byte Emergency Mesh Protocol
+# Design Doc / RFC: İmdat84 — Zero-Trust 84-Byte Emergency Mesh Protocol
 
 **Title:** Self-Healing Post-Earthquake Cellular Offloading via Dynamic Smartphones, Parked Connected Vehicles & Battery-Backed Street IoT Relays  
 **Target Ecosystem:** Mobile OS Crisis Response, Seismic Early-Warning Systems (AEAS), Short-Range Discovery (`BLE 5.0 Coded PHY` / `Wi-Fi Aware`), Automotive Telematics (`112 eCall / TCU / AAOS`), Street IoT (`LTE-M / NB-IoT`), Phase-3 Satellite NTN  
 **License:** Apache-2.0  
 **Status:** Open Architecture Proposal & Unbiased Night-Quake Simulation Verified  
-**Date:** 2026-12-20  
+**Date:** 2026-12-23  
 
 ---
 
@@ -14,7 +14,7 @@ Major earthquakes routinely trigger a dual failure in terrestrial mobile communi
 1. **Physical & Asymmetric Outages:** Power loss, generator exhaustion, or severed fiber backhaul take down subsets of cell towers—often disabling one carrier on a block while another carrier remains operational nearby.
 2. **RACH / RRC Signaling Storms:** Immediately after a seismic event, millions of devices simultaneously attempt radio channel acquisition (`RACH` preambles and `RRC` connections) to send short check-in messages or initiate voice calls. Surviving base stations collapse at the control plane long before raw data bandwidth is exhausted.
 
-**Outdoor Battery-Backed Relay Architecture:** Beacon84 relies exclusively on **battery-autonomous nodes** that remain operational during municipal grid blackouts:
+**Outdoor Battery-Backed Relay Architecture:** İmdat84 relies exclusively on **battery-autonomous nodes** that remain operational during municipal grid blackouts:
 - **Parked Connected Vehicles (`VEHICLE_TCU`):** Mandatory `112 eCall` / TCU telematics (`Qualcomm SA415M/SA515M/SA525M`), domestic localized eUICC carrier profiles (e.g., BTK-compliant in Turkey), external roof **shark-fin MIMO antennas** (`+6..+12 dB`, modeled conservatively as `+18%` tower reach), parked low-power BLE (`NXP KW45 / NCJ29D6` Digital Key), and `12V (600–960 Wh)` / `EV (50–88 kWh)` batteries.
 - **Battery-Backed Street IoT (`STREET_IOT`):** Shared e-scooters (`Nordic nRF52840` BLE + `Quectel BG95/BG77` LTE-M/NB-IoT + `350–550 Wh` lithium packs) and solar municipal nodes.
 
@@ -39,14 +39,14 @@ In an unbiased 20-run Monte Carlo night-quake simulation (`1200m × 1200m`, 16 c
 
 ## 3. Prior Art & Competitive Gap Analysis
 
-| Initiative / Standard | Mechanism | Primary Strength | Critical Gap Closed by Beacon84 |
+| Initiative / Standard | Mechanism | Primary Strength | Critical Gap Closed by İmdat84 |
 | :--- | :--- | :--- | :--- |
 | **3GPP ProSe / UE-to-Network (U2N) Relay** (Rel-13..18) | `Remote UE` connects to `Relay UE` over cellular Sidelink (`PC5`) | Standardized telecom architecture | Requires carrier-core & modem support; does **not** bridge across competing commercial carriers or leverage parked cars/e-scooters |
 | **`00000JAPAN`** | Carriers unlock public Wi-Fi SSID | Zero-config hotspot access | Public APs only; unencrypted; lacks QoS filtering |
 | **Serval Mesh / Bridgefy** | App-level BLE / Wi-Fi Direct mesh | Field-proven off-grid messaging | Cold-start problem; cannot suppress OS cellular signaling storms |
 | **Project OWL / Meshtastic** | Dedicated solar/LoRa hardware mesh | Kilometer-scale off-grid range | Requires external LoRa radios not carried by civilians |
 | **Direct-to-Satellite SOS (NTN)** | Direct satellite emergency flow | Works with 100% terrestrial outage | Fails indoors/under rubble; third-party HTTP batching unavailable today (Phase-3 OS-only fallback) |
-| **Beacon84 (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
+| **İmdat84 (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
 
 ---
 
@@ -116,7 +116,7 @@ $$S = w_{\text{veh}} \cdot I_{\text{veh}} + w_{\text{iot}} \cdot I_{\text{iot}} 
 See [`WIRE_PROTOCOL_84B_SPEC.md`](WIRE_PROTOCOL_84B_SPEC.md) for byte layout and `raw[9] & 0xF0` hop-masking invariant.
 
 - **Traditional Cellular:** `35 users × 1 RRC connection = 35 RRC setups`.
-- **Beacon84 Batching:** `35 × 84 B = 2,940 B (~2.9 KB) + small batch header = 1 RRC setup` (~97% local control-plane reduction per cluster).
+- **İmdat84 Batching:** `35 × 84 B = 2,940 B (~2.9 KB) + small batch header = 1 RRC setup` (~97% local control-plane reduction per cluster).
 - **Budget BLE 4.2 Fallback:** On chips lacking `Extended Advertising`, the 84-byte frame splits into `4 × 21B` legacy advertising chunks with sequence tags.
 
 ---
@@ -131,7 +131,7 @@ See [`WIRE_PROTOCOL_84B_SPEC.md`](WIRE_PROTOCOL_84B_SPEC.md) for byte layout and
 
 ## 8. Empirical Night-Quake Simulation Results (`n = 20`, `seed = 42`)
 
-| Metric | Traditional Cellular (Baseline) | Beacon84 (Proposed) | Delta / Improvement |
+| Metric | Traditional Cellular (Baseline) | İmdat84 (Proposed) | Delta / Improvement |
 | :--- | :---: | :---: | :---: |
 | **Overall SOS/Check-in Delivery Rate** | `31.86%` (SD `14.60`) | **`88.78%`** (SD `14.71`) | **`+56.92 pp`** (Welch `t=12.280`, Paired `t=23.442`, Wilcoxon `W=0`, `p < 0.0001`) |
 | **Primary SOS Delivery Rate** | `32.12%` | **`90.25%`** | **`+58.13 pp`** |
@@ -147,7 +147,7 @@ See [`WIRE_PROTOCOL_84B_SPEC.md`](WIRE_PROTOCOL_84B_SPEC.md) for byte layout and
 
 ### Street Relay Ablation (`vehicles + street IoT`, `seed = 42, n = 20`)
 
-| Vehicles + Street IoT | Total Street Relays | Beacon84 Delivery | Vehicle Pkts | IoT Pkts | Phone GW Pkts | Sat NTN Pkts | Avg Hops |
+| Vehicles + Street IoT | Total Street Relays | İmdat84 Delivery | Vehicle Pkts | IoT Pkts | Phone GW Pkts | Sat NTN Pkts | Avg Hops |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `0 + 0` | `0` | `83.45%` | `0.00` | `0.00` | `224.15` | `10.60` | `2.12` |
 | `6 + 4` | `10` | `85.48%` | `86.90` | `7.65` | `136.20` | `9.70` | `2.04` |

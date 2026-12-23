@@ -1,8 +1,8 @@
-Beacon84 — Zero-Trust 84-Byte Emergency Mesh Protocol (Open Architecture & RFC)
+İmdat84 — Sıfır-Güven 84-Bayt Acil Durum Mesh Protokolü (Açık Mimari & RFC)
 Copyright 2026 yagiz-eymen
 
-Original concept, hybrid smartphone, parked connected vehicle (112 eCall/TCU), and
-battery-backed street IoT emergency gateway election architecture, OS cellular signaling
-suppression ("Radio Diet") model, and 84-byte v2 Encrypt-then-MAC zero-trust mesh wire
-specification originated at:
-https://github.com/yagiz-eymen/beacon84
+Özgün hibrit akıllı telefon, park halindeki bağlı araç (112 eCall/TCU) ve
+bataryalı sokak IoT acil durum ağ geçidi seçim mimarisi, işletim sistemi
+hücresel sinyalizasyon bastırma ("Radio Diet") modeli ve 84-bayt v2
+Encrypt-then-MAC sıfır-güven mesh protokol şartnamesi şu depoda başlatılmıştır:
+https://github.com/yagiz-eymen/imdat84

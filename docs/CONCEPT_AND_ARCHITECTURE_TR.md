@@ -1,6 +1,6 @@
-# Beacon84 Açık Mimari ve Afet İletişimi Konsept Rehberi (Türkçe)
+# İmdat84 Açık Mimari ve Afet İletişimi Konsept Rehberi (Türkçe)
 
-Bu doküman, **Beacon84** protokolünün arkasındaki temel sorunu, bataryalı dış mekan düğümleri (**park halindeki bağlı araçlar + sokak IoT cihazları + akıllı telefonlar**) üzerinden kurulan öz-onarımlı çözüm mimarisini ve açık iş birliği çağrısını özetler. Tüm dokümanlar **Apache-2.0** lisansı altında açıktır.
+Bu doküman, **İmdat84** protokolünün arkasındaki temel sorunu, bataryalı dış mekan düğümleri (**park halindeki bağlı araçlar + sokak IoT cihazları + akıllı telefonlar**) üzerinden kurulan öz-onarımlı çözüm mimarisini ve açık iş birliği çağrısını özetler. Tüm dokümanlar **Apache-2.0** lisansı altında açıktır.
 
 ---
 
@@ -35,4 +35,4 @@ Afet tıbbı literatürü (**Macintyre vd., 2006**; WHO, FEMA, UN INSARAG), ilk 
 - **%50 Kısmi Yayılım:** `%31.86 → %54.48` (**`+22.62 puan`**, `-%28.38` tepe RRC, `-%40.00` toplam RRC)
 - **Ablasyon (`0 → 30` sokak rölesi):** Araç ve IoT sayısı arttıkça ulaşım `%83.45 → %89.23`'e çıkar ve sivil telefonlardaki ağ geçidi yükü **`%54–%59` azalır** (`224.15 → 102.65 / 91.45`).
 
-Ayrıntılı donanım çip matrisi: [`HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · İngilizce RFC: [`RFC_BEACON84_ARCHITECTURE_EN.md`](RFC_BEACON84_ARCHITECTURE_EN.md).
+Ayrıntılı donanım çip matrisi: [`HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · İngilizce RFC: [`RFC_IMDAT84_ARCHITECTURE_EN.md`](RFC_IMDAT84_ARCHITECTURE_EN.md).

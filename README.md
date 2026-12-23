@@ -1,174 +1,165 @@
 <p align="center">
-  <img src="assets/beacon84-logo.svg" alt="Beacon84 — Zero-Trust 84-Byte Emergency Mesh Protocol" width="540" />
+  <img src="assets/imdat84-logo.svg" alt="İmdat84 — Sıfır-Güven 84-Bayt Acil Durum Mesh Protokolü" width="540" />
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" /></a>
-  <a href="docs/RFC_BEACON84_ARCHITECTURE_EN.md"><img src="https://img.shields.io/badge/Type-Open%20Architecture%20%26%20RFC-0e7490.svg" alt="Type: Open Architecture & RFC" /></a>
-  <a href="docs/WIRE_PROTOCOL_84B_SPEC.md"><img src="https://img.shields.io/badge/Wire%20Protocol-84--Byte%20v2%20E2EE-15803d.svg" alt="Wire Protocol: 84-Byte v2 E2EE" /></a>
-  <a href="docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md"><img src="https://img.shields.io/badge/Hardware-Chipset%20Offload%20Matrix-b45309.svg" alt="Hardware Matrix: Phones, Vehicles & IoT" /></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributions-Welcome-7e22ce.svg" alt="Contributions: Welcome" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisans-Apache--2.0-blue.svg" alt="Lisans: Apache-2.0" /></a>
+  <a href="docs/CONCEPT_AND_ARCHITECTURE_TR.md"><img src="https://img.shields.io/badge/Tür-Açık%20Mimari%20%26%20RFC-0e7490.svg" alt="Tür: Açık Mimari & RFC" /></a>
+  <a href="docs/WIRE_PROTOCOL_84B_SPEC.md"><img src="https://img.shields.io/badge/Protokol-84--Bayt%20v2%20E2EE-15803d.svg" alt="Protokol: 84-Bayt v2 E2EE" /></a>
+  <a href="docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md"><img src="https://img.shields.io/badge/Donanım-Çip%20Uyum%20Matrisi-b45309.svg" alt="Donanım Matrisi: Telefon, Araç & IoT" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Katkıya-Açık-7e22ce.svg" alt="Katkıya Açık" /></a>
 </p>
 
-> **An open, zero-hardware emergency mesh protocol** turning everyday smartphones, **parked connected vehicles (`112 eCall / TCU`)**, and **battery-backed street IoT (shared e-scooters & solar municipal nodes)** into a self-healing, zero-trust emergency network during post-earthquake cellular collapse.
+> **Sıfır ek donanım maliyetli, açık kaynaklı afet mesh protokolü:** Büyük depremler sonrasında çöken hücresel haberleşmede sıradan akıllı telefonları, **park halindeki bağlı araçları (`112 eCall / TCU`)** ve **bataryalı sokak IoT düğümlerini (paylaşımlı e-scooter ve güneş panelli belediye direkleri)** kendi kendini onaran, sıfır-güvenli (`zero-trust`) bir acil durum kurtarma ağına dönüştürür.
 
-**Quick Navigation:** [English Overview](#1-why-networks-collapse-in-the-golden-72-hours) · [Architecture RFC (EN)](docs/RFC_BEACON84_ARCHITECTURE_EN.md) · [Chipset Matrix (EN/TR)](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [84-Byte Wire Spec](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Test Vectors](test-vectors/beacon84_v2_vectors.json) · [Türkçe Özet](#6-turkce-proje-ozeti-ve-acik-cagri) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [Contribute](CONTRIBUTING.md)
-
----
-
-## 1. Why Networks Collapse in the Golden 72 Hours
-
-After major earthquakes, mobile networks rarely fail solely because cell towers collapse:
-
-1. **Control-Plane Signaling Storms (`RACH / RRC` Collapse):** Surviving towers exhaust their random-access (`RACH`) and radio-resource-control (`RRC`) signaling slots when millions of phones retry voice calls and check-ins simultaneously—even though each urgent payload ("I am trapped / GPS / status") is under 100 bytes.
-   - **2019 Istanbul Silivri M5.8:** **0 collapsed towers**, yet pure signaling congestion caused outages of ~27 h (TT Mobil), ~1.75 h (Vodafone), and ~1.25 h (Turkcell).
-   - **Feb 6, 2023 Turkey Earthquakes:** Out of 8,900 regional base stations reported by BTK/m-TOD, 2,451 went offline (**72.5% physically standing**); power/generator exhaustion and backhaul cuts drove most outages (exceeding 50% in core provinces such as Hatay and Kahramanmaraş).
-   - **2011 Tohoku & 2024 Noto (Japan):** Severe power and backhaul losses (29,000 and 839 stations respectively; Noto epicenter coverage fell to ~30%).
-2. **"Zombie Towers" (RF Up, Backhaul Dead):** Battery-backed towers with severed fiber still broadcast strong RF bars. Phones keep camping on and retrying unreachable sites instead of seeking alternate exits.
-3. **Asymmetric Carrier Survival:** Competing carriers use independent fiber rings and backup power. One operator can be dark on a street while another operator remains live nearby.
-
-Medical disaster literature (WHO, FEMA, UN INSARAG, **Macintyre et al., 2006**) underscores why the **first 24–72 hours** matter most: ~85–90% of live rescues during the initial window are carried out by nearby neighbors before external teams arrive.
+**Hızlı Erişim:** [Neden Çöker?](#1-altın-72-saatte-şebekeler-neden-çöker) · [İmdat84'ün 6 İlkesi](#2-temel-fikir-altı-maddede-i̇mdat84) · [84-Bayt Protokol Şartnamesi](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Altın Test Vektörleri](test-vectors/imdat84_v2_vectors.json) · [Donanım Çip Matrisi](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [English RFC](docs/RFC_IMDAT84_ARCHITECTURE_EN.md) · [English Summary](#7-english-summary)
 
 ---
 
-## 2. The Core Idea: Beacon84 in Six Pillars
+## 1. Altın 72 Saatte Şebekeler Neden Çöker?
 
-1. **OS Cellular Radio Diet (Level 2/3 Only):** After a verified high-magnitude seismic trigger, OS/Play Services/OEM firmware throttles redundant cellular reconnection storms on leaf devices (keeping native `112`/`911` emergency voice untouched) and shifts check-ins onto short-range `BLE 5.0 Coded PHY` / `Wi-Fi Aware`. *(Honest boundary: a standard Level 1 Play Store APK cannot suppress baseband RRC storms.)*
-2. **20-Byte End-to-End Liveness Probe:** Candidate gateways (phones, vehicles, and street IoT alike) test *true cloud reachability*, not just RF signal bars, eliminating fiber-cut "zombie towers".
-3. **Score-Based Super-Node Election & Street Priority:** One optimal node per local cluster becomes the active **Gateway** (`score S`), prioritizing outdoor battery-rich **parked connected vehicles (`VEHICLE_TCU`)** and **shared e-scooter / solar street IoT (`STREET_IOT`)** over civilian phone batteries while strong neighbors remain silent `Standby` hot-backups.
-4. **Cross-Carrier, Concrete-Aware Relaying & Phase-3 Satellite NTN:** Indoor/rubble phones escape through reinforced concrete using short hops (`45–65m` BLE escape radius) to street-level vehicles/IoT or outdoor phones on *any* surviving carrier (BTK-compliant domestic eUICC). Instead of **35 separate RRC setups**, the gateway sends `35 × 84 B ≈ 2.9 KB` over **1 RRC session**.
-5. **Zero-Trust 84-Byte v2 Encrypt-then-MAC Envelope:** Coordinates and medical notes are encrypted *before* leaving the sender's phone. Relays (phones, cars, or scooters) see no plaintext yet can safely increment the unauthenticated `hop_count` nibble (`raw[9] & 0x0F`). Full layout: [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md). On budget BLE 4.2 chipsets (`MT6631`, `Unisoc`), the frame splits via **`4 × 21B` legacy fragmentation**.
-6. **Auto-Failover & DTN Rescue Islands:** If a phone gateway drops below `18%` battery or goes offline, a nearby `Standby` promotes automatically. Isolated rubble clusters cache encrypted envelopes (`Store-and-Forward DTN`) until a passing rescuer, vehicle, or drone sweeps them into a live mesh.
+Büyük depremlerden sonra mobil iletişim nadiren yalnızca baz istasyonlarının fiziksel olarak yıkılması yüzünden kesilir:
+
+1. **Kontrol Düzlemi Sinyalizasyon Fırtınası (`RACH / RRC` Çöküşü):** Milyonlarca cihaz aynı anda sesli arama ve durum bildirimi başlatmaya çalıştığında, ayakta kalan kuleler veri bant genişliğinden önce rastgele erişim (`RACH`) ve radyo kaynak kontrol (`RRC`) kanallarında kilitlenir — üstelik her acil konum/not paketi 100 baytın altındadır.
+   - **2019 İstanbul Silivri M5.8:** **0 yıkılan baz istasyonu** olmasına rağmen salt sinyalizasyon tıkanıklığı yüzünden TT Mobil'de ~27 saat, Vodafone'da ~1,75 saat ve Turkcell'de ~1,25 saat kesinti yaşandı.
+   - **6 Şubat 2023 Kahramanmaraş Depremleri (BTK / m-TOD):** Bölgedeki 8.900 baz istasyonunun 2.451'i devre dışı kaldı (**%72,5'i fiziksel olarak ayaktaydı**); kesintilerin ana nedeni enerji/jeneratör tükenmesi ve fiber kopmalarıydı (Hatay ve Kahramanmaraş merkezlerinde >%50).
+   - **2011 Tohoku ve 2024 Noto (Japonya):** Sırasıyla ~29.000 ve 839 istasyon enerji ve arka hat kesintisinden etkilendi; Noto merkezinde kapsama ~%30'a düştü.
+2. **"Zombi Baz İstasyonları" (RF Açık, Arka Hat Kopuk):** Aküsü çalışan ama fiber bağlantısı kopmuş kuleler telefon ekranında tam sinyal çubuğu gösterir. Cihazlar başka çıkış aramak yerine erişilemeyen bu kulelere sürekli bağlanmayı dener.
+3. **Asimetrik Operatör Sağkalımı:** Rakip operatörler bağımsız fiber halkaları ve jeneratör altyapıları kullanır. Aynı sokakta bir operatör tamamen kesikken başka bir operatörün istasyonu çalışıyor olabilir.
+
+Afet tıbbı literatürü (WHO, FEMA, UN INSARAG, **Macintyre vd., 2006**) ilk **24–72 saatin** hayati önemini vurgular: ilk 24 saatteki canlı kurtarmaların yaklaşık **%85–90'ı** dış ekipler yetişmeden hemen yakındaki komşular tarafından gerçekleştirilir.
+
+---
+
+## 2. Temel Fikir: Altı Maddede İmdat84
+
+1. **İşletim Sistemi Hücresel Radyo Diyeti (`OS Radio Diet` — Yalnızca Seviye 2/3):** Doğrulanmış büyük bir sarsıntı tetikleyicisinin ardından işletim sistemi / Play Services / OEM katmanı, yaprak cihazlardaki gereksiz hücresel yeniden bağlanma fırtınalarını kısar (`112`/`911` acil sesli aramaları kesinlikle açık kalır) ve durum bildirimlerini kısa menzilli `BLE 5.0 Coded PHY` / `Wi-Fi Aware` katmanına aktarır. *(Gerçekçi sınır: Standart bir Seviye 1 Play Store APK'sı baseband RRC fırtınasını susturamaz.)*
+2. **20-Bayt Uçtan Uca Canlılık Yoklaması:** Aday ağ geçitleri (telefon, bağlı araç ve sokak IoT) yalnızca RF sinyal çubuğuna değil *gerçek bulut erişilebilirliğine* (`GET /health`) bakar; fiberi kopuk zombi kuleler elenir.
+3. **Puan Tabanlı Süper-Düğüm Seçimi ve Sokak Önceliği:** Her yerel kümede en uygun tek düğüm aktif **Ağ Geçidi (`Skor S`)** olur. Sivil telefon pillerini korumak için dış mekanda bataryası güçlü **park halindeki bağlı araçlara (`VEHICLE_TCU`)** ve **paylaşımlı e-scooter / güneş panelli sokak IoT cihazlarına (`STREET_IOT`)** öncelik verilir; güçlü komşular sessiz `Standby` sıcak yedeğe geçer.
+4. **Çapraz Operatör, Betonarme Kaçışı ve Faz-3 Uydu NTN:** Bina içi ve enkaz altındaki telefonlar betonarmeden kısa çoklu sıçramalarla (`45–65 m` BLE kaçış yarıçapı) sokaktaki araçlara, IoT düğümlerine veya *çalışan herhangi bir operatördeki* (BTK uyumlu yerel eUICC) açık hava telefonlarına ulaşır. Geçit, **35 ayrı RRC bağlantısı** yerine `35 × 84 B ≈ 2,9 KB` veriyi **tek RRC oturumunda** yollar.
+5. **Sıfır-Güven 84-Bayt v2 `Encrypt-then-MAC` Zarfı:** Koordinatlar ve tıbbi not gönderici telefondan çıkmadan şifrelenir. Ara röleler (telefon, araç veya e-scooter) düz metni göremez ama anahtar gerektirmeyen `hop_count` alanını (`raw[9] & 0x0F`) güvenle artırabilir. Tam şartname: [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md). Bütçe BLE 4.2 çiplerinde (`MT6631`, `Unisoc`) çerçeve **`4 × 21 B` legacy parçalama** ile bölünür.
+6. **Otomatik Devralma (`Failover`) ve DTN Kurtarma Adaları:** Telefon geçidi `%18` pilin altına düşer veya kapanırsa en güçlü `Standby` yedek otomatik devralır. Dış bağlantısı tamamen kopuk enkaz kümeleri şifreli zarfları (`Store-and-Forward DTN`) önbellekte tutar; geçen ilk kurtarma ekibi, araç veya İHA veriyi canlı ağa taşır.
 
 ```mermaid
 flowchart TD
-    Trigger["Verified Seismic Trigger (AEAS / CellBroadcast + CHRE IMU)"] --> Probe["20-Byte End-to-End Cloud Liveness Probe"]
-    Probe -->|"Outdoor Vehicle TCU Alive (Shark-Fin MIMO)"| CandVeh["Candidate Parked Vehicle (112 eCall / 12V-EV)"]
-    Probe -->|"Street IoT Alive (LTE-M / NB-IoT)"| CandIoT["Candidate Street IoT (E-Scooter / Solar)"]
-    Probe -->|"Phone Cell or Phase-3 Sat NTN Alive"| CandPhone["Candidate Super-Node Phone"]
-    Probe -->|"No Uplink / Zombie Tower"| Leaf["Indoor/Rubble Leaf Phone (Concrete BLE 45-65m)"]
+    Trigger["Doğrulanmış Sismik Tetikleyici (AEAS / CellBroadcast + CHRE IMU)"] --> Probe["20-Bayt Uçtan Uca Bulut Canlılık Yoklaması"]
+    Probe -->|"Dış Mekan Araç TCU Canlı (Shark-Fin MIMO)"| CandVeh["Aday Bağlı Araç (112 eCall / 12V-EV)"]
+    Probe -->|"Sokak IoT Canlı (LTE-M / NB-IoT)"| CandIoT["Aday Sokak IoT (E-Scooter / Güneş Panelli)"]
+    Probe -->|"Telefon Hücresel veya Faz-3 Uydu NTN Canlı"| CandPhone["Aday Süper-Düğüm Telefon"]
+    Probe -->|"Çıkış Yok / Zombi Kule"| Leaf["Bina İçi / Enkaz Yaprak Telefon (Betonarme BLE 45-65m)"]
 
-    CandVeh -->|"Priority +40 (External Antenna)"| Elect{"Gateway Election (Score S)"}
-    CandIoT -->|"Priority +20 (Street Battery)"| Elect
-    CandPhone -->|"Tier + RSRP + Battery"| Elect
+    CandVeh -->|"Öncelik +40 (Tavan Anteni)"| Elect{"Ağ Geçidi Seçimi (Skor S)"}
+    CandIoT -->|"Öncelik +20 (Sokak Bataryası)"| Elect
+    CandPhone -->|"Donanım Sınıfı + RSRP + Pil"| Elect
 
-    Elect -->|"Winner (Hop = 0)"| GW["Active Gateway Cluster Head"]
-    Elect -->|"Suppressed Neighbor"| SB["Standby Hot-Backup"]
+    Elect -->|"Kazanan (Hop = 0)"| GW["Aktif Ağ Geçidi Küme Başı"]
+    Elect -->|"Bastırılan Komşu"| SB["Standby Sıcak Yedek"]
 
-    Leaf -->|"84B E2EE (or 4x21B Legacy Frag)"| Relay["Multi-Hop Relay (Phone / Street IoT, Zero-Key)"]
+    Leaf -->|"84B E2EE (veya 4x21B Parçalama)"| Relay["Çoklu Sıçrama Rölesi (Telefon / IoT, Anahtarsız)"]
     Relay --> GW
-    Leaf -->|"Direct Concrete Escape"| GW
+    Leaf -->|"Doğrudan Betonarme Kaçışı"| GW
 
-    GW -->|"Multiplexed Batch (~2.9 KB / 1 RRC)"| Backhaul["Surviving Carrier / LTE-M / Phase-3 Sat NTN"]
-    Backhaul --> Cloud["Crisis Ingestion API & Rescue Dispatch Map"]
+    GW -->|"Çoklamalı Paket (~2.9 KB / 1 RRC)"| Backhaul["Çalışan Operatör / LTE-M / Faz-3 Uydu NTN"]
+    Backhaul --> Cloud["Kriz Alım API & Kurtarma Dağıtım Haritası"]
 ```
 
-**Gateway Eligibility Score:**
+**Ağ Geçidi Uygunluk Skoru:**
 
 $$S = w_{\text{veh}} \cdot I_{\text{veh}} + w_{\text{iot}} \cdot I_{\text{iot}} + 45 \cdot \text{RSRP}_{\text{norm}} + 0.35 \cdot B_{\%} + w_{\text{tier}} + w_{\text{sat}}$$
 
-Where `w_veh = 40` (parked connected vehicle TCU with external roof shark-fin MIMO antenna `+18%` tower reach and `12V/EV` battery), `w_iot = 20` (battery-backed e-scooter / solar street IoT), `RSRP_norm` applies *only after* the 20-byte cloud probe succeeds, `B% >= 18` preserves personal phone SOS battery life, `w_tier ∈ {18, 9, 2}` reflects smartphone modem headroom, and `w_sat = 35` enables Phase-3 outdoor Satellite-NTN fallback (`8%` of flagships).
+Burada `w_veh = 40` (tavan *shark-fin* MIMO anteni ile `+%18` kule erişimi ve `12V/EV` bataryalı park halindeki bağlı araç TCU), `w_iot = 20` (bataryalı e-scooter / güneş panelli sokak IoT), `RSRP_norm` *yalnızca* 20 baytlık bulut yoklaması başarılı olduktan sonra geçerlidir, `B% >= 18` kişisel SOS pil ömrünü korur, `w_tier ∈ {18, 9, 2}` akıllı telefon modem/termal payını yansıtır ve `w_sat = 35` Faz-3 açık hava Uydu-NTN yedeklemesini (`%8` amiral gemisi) etkinleştirir.
 
-### 84-Byte v2 Wire Layout (Untrusted Hop Increment Without Keys)
+### 84-Bayt v2 Çerçeve Düzeni (Anahtarsız Röle Hop Artırımı)
 
 ```text
-Offset:  0       1..8              9               10..13         14..67                 68..83
+Ofset:   0       1..8              9               10..13         14..67                 68..83
         +-------+-----------------+---------------+--------------+----------------------+------------------+
-Field:  |ver|urg| ephemeral_id    | batt | hop*   | timestamp    | ciphertext_54        | auth_mac_16      |
-Size:   |  1 B  |      8 B        |      1 B      |     4 B      |        54 B          |      16 B        |
+Alan:   |ver|urg| ephemeral_id    | pil | hop*    | timestamp    | ciphertext_54        | auth_mac_16      |
+Boyut:  |  1 B  |      8 B        |      1 B      |     4 B      |        54 B          |      16 B        |
         +-------+-----------------+---------------+--------------+----------------------+------------------+
-Auth:   |<------------------- HMAC-SHA256 input (byte[9] masked with & 0xF0) --------->|<- truncated tag ->|
-                                      *mutable by untrusted relays (0..15)
+Doğr.:  |<------------------- HMAC-SHA256 girişi (byte[9] & 0xF0 ile maskeli) --------->|<- kısalt. imza ->|
+                                      *anahtarsız ara röleler artırabilir (0..15)
 ```
 
-Cross-platform deterministic test vectors (including hop-increment & bitflip rejection): [`test-vectors/beacon84_v2_vectors.json`](test-vectors/beacon84_v2_vectors.json).
+Diller arası deterministik altın test vektörleri (`hop++` ve bit bozulması reddi dahil): [`test-vectors/imdat84_v2_vectors.json`](test-vectors/imdat84_v2_vectors.json).
 
 ---
 
-## 3. Prior Art & Competitive Gap Matrix
+## 3. Mevcut Sistemlerle Karşılaştırma Matrisi
 
-| System / Standard | Mechanism | Primary Strength | Gap Closed by Beacon84 |
+| Sistem / Standart | Mekanizma | Güçlü Yönü | İmdat84'ün Kapattığı Boşluk |
 | :--- | :--- | :--- | :--- |
-| **3GPP ProSe / U2N Relay** (Rel-13..18) | `PC5` sidelink relay UE | Standardized public-safety telecom spec | Requires carrier-core & modem support; no cross-carrier bridging or parked vehicle/e-scooter relays |
-| **`00000JAPAN`** | Carriers unlock public Wi-Fi SSID | Zero-config hotspot access | Street APs only; unencrypted; lacks QoS filtering |
-| **Serval Mesh / Bridgefy** | App-level BLE / Wi-Fi Direct mesh | Field-proven off-grid messaging | Cold-start problem; cannot suppress OS RRC storms |
-| **Project OWL / Meshtastic** | Dedicated solar LoRa hardware mesh | Kilometer-scale off-grid range | Requires external LoRa radios not carried by civilians |
-| **Android Satellite SOS (NTN)** | Direct-to-satellite emergency flow | Works with 100% terrestrial outage | Fails indoors/under rubble; third-party HTTP batching unavailable today |
-| **Beacon84 (This RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Vehicle TCU / Street IoT | Zero extra hardware; battery-backed outdoor relays | Unifies signaling suppression, concrete-aware routing, cross-carrier bridging & DTN |
+| **3GPP ProSe / U2N Relay** (Rel-13..18) | `PC5` sidelink röle UE | Resmi telekom standardı | Operatör çekirdeği ve modem desteği ister; rakip operatörler arası köprü ve araç/e-scooter rölesi sunmaz |
+| **`00000JAPAN`** | Operatörler açık Wi-Fi SSID açar | Sıfır ayarlı erişim noktası | Yalnızca sokak AP'leri; şifresizdir; QoS süzmesi yoktur |
+| **Serval Mesh / Bridgefy** | Uygulama katmanı BLE / Wi-Fi Direct | Sahada denenmiş off-grid mesajlaşma | Soğuk başlangıç sorunu; OS RRC fırtınasını bastıramaz |
+| **Project OWL / Meshtastic** | Özel güneş enerjili LoRa donanımı | Kilometrelerce şebekesiz menzil | Sivillerin yanında taşımadığı harici LoRa cihazı gerektirir |
+| **Android Uydu SOS (NTN)** | Doğrudan uydu acil durum akışı | %100 karasal çöküşte çalışır | Bina içi/enkazda çalışmaz; 3. parti HTTP toplu aktarımına açık değildir |
+| **İmdat84 (Bu RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Araç TCU / Sokak IoT | Sıfır ek donanım; bataryalı dış düğümler | Sinyal bastırma, betonarme yönlendirme, operatör köprüsü ve DTN'i birleştirir |
 
 ---
 
-## 4. Unbiased Night-Quake Monte Carlo Summary (`n = 20`, `seed = 42`)
+## 4. Tarafsız Gece Depremi Monte Carlo Bulguları (`n = 20`, `seed = 42`)
 
-Evaluated over a `1200m × 1200m` contiguous 16-block urban neighborhood (`200` Android phones with **`65%` indoor / `35%` outdoor** night-quake distribution, concrete-attenuated BLE `45–65m` indoors vs `95–185m` outdoors, `12` parked vehicles `210m` BLE / `+18%` MIMO tower reach, `8` battery street IoT `140m` BLE, `0` home PCs, `9` towers across `3` carriers, equal RF physics & fair Baseline NTN, `4%` per-hop loss, liveness-probe RRC accounting for *all* gateways, and tick-`12` failover killing `50%` of phone GWs + `10%` of street GWs):
+`1200m × 1200m` bitişik nizam 16 konut bloğunda (`200` Android telefon, **`%65` bina içi / `%35` açık hava** gece depremi dağılımı, bina içinde `45–65 m` betonarme zayıflamalı BLE kaçış menzili vs dışarıda `95–185 m`, `12` park halindeki bağlı araç `210 m` BLE / `+%18` MIMO kule erişimi, `8` bataryalı sokak IoT `140 m` BLE, `3` operatörlü `9` baz istasyonu, eşit RF fiziği ve adil Baseline Uydu NTN, sıçrama başına `%4` kayıp, *tüm* hücresel geçitler için canlılık yoklaması RRC sayımı ve `12.` adımda telefon geçitlerinin `%50`'sini + sokak geçitlerinin `%10`'unu devre dışı bırakan arıza testi):
 
-| Metric | Traditional Cellular (Baseline) | Beacon84 (Proposed) | Improvement |
+| Metrik | Geleneksel Şebeke (Baseline) | İmdat84 (Önerilen) | İyileşme |
 | :--- | :---: | :---: | :---: |
-| **Overall SOS / Check-in Delivery** | `31.86%` (SD `14.60`) | **`88.78%`** (SD `14.71`) | **`+56.92 pp`** (Welch `t=12.280`, Paired `t=23.442`, Wilcoxon `W=0`, `p < 0.0001`) |
-| **Primary SOS Delivery** | `32.12%` | **`90.25%`** | **`+58.13 pp`** |
-| **Peak Concurrent RRC / Tick** | `44.40` (SD `13.20`) | **`13.25`** (SD `2.05`) | **`-70.16%`** (Welch `t=10.431`, `p < 0.0001`) |
-| **Peak Single-Tower RRC** | `21.50` | **`5.65`** | **`-73.72%`** |
-| **Total RRC Attempts (30 Ticks)** | `723.75` (SD `370.88`) | **`97.40`** (incl. `26.70` probes) | **`-86.54%`** (Welch `t=7.540`, `p < 0.0001`) |
-| **Tower Overload Ticks** | `14.30` | **`0.00`** | **100% eliminated** |
-| **Disjoint Channel Breakdown (`249.95` pkts/run)** | Includes Sat NTN | Vehicle TCU **`121.25`** + PhoneGW **`102.65`** + Street IoT **`16.00`** + Sat **`10.05`** | Zero double count |
-| **Cross-Carrier Rescued (Superset)** | `0` | **`171.10` / run** | Rescued via alternate carrier / NTN |
-| **Partial Adoption (50% Mixed Fleet)** | `31.86%` | **`54.48%`** | **`+22.62 pp`** (`-28.38%` peak RRC, `-40.00%` total) |
+| **Genel SOS / Durum Ulaşımı** | `%31.86` (SS `14.60`) | **`%88.78`** (SS `14.71`) | **`+56.92 puan`** (Welch `t=12.280`, Eşl. `t=23.442`, Wilcoxon `W=0`, `p < 0.0001`) |
+| **Birincil SOS Ulaşımı** | `%32.12` | **`%90.25`** | **`+58.13 puan`** |
+| **Tepe Anlık RRC / Adım** | `44.40` (SS `13.20`) | **`13.25`** (SS `2.05`) | **`-%70.16`** (Welch `t=10.431`, `p < 0.0001`) |
+| **Tek Kule Tepe RRC** | `21.50` | **`5.65`** | **`-%73.72`** |
+| **Toplam RRC Denemesi (30 Adım)** | `723.75` (SS `370.88`) | **`97.40`** (`26.70` yoklama dahil) | **`-%86.54`** (Welch `t=7.540`, `p < 0.0001`) |
+| **Kule Aşırı Yüklenme Adımı** | `14.30` | **`0.00`** | **%100 sıfırlandı** |
+| **Ayrık Kanal Dağılımı (`249.95` pkt/koşum)** | Uydu NTN dahil | Araç TCU **`121.25`** + Tel GW **`102.65`** + Sokak IoT **`16.00`** + Uydu **`10.05`** | Çift sayım sıfır |
+| **Çapraz Operatör Kurtarılan (Üst Küme)** | `0` | **`171.10 / koşum`** | Çalışan operatör / NTN köprüsü |
+| **Kısmi Yayılım (%50 Karma Filo)** | `%31.86` | **`%54.48`** | **`+22.62 puan`** (`-%28.38` tepe RRC, `-%40.00` toplam) |
 
-**Street Relay Ablation (`0 → 30` nodes):** With `0` vehicles/IoT, delivery is `83.45%` and civilian phones carry `224.15` gateway packets/run. With `12 vehicles + 8 street IoT`, delivery rises to **`88.78%`** (`89.23%` at `18+12`) while offloading **`54%–59%`** of gateway battery load from civilian phones (`224.15 → 102.65 / 91.45`).
+**Sokak Rölesi Ablasyonu (`0 → 30` düğüm):** `0` araç/IoT ile ulaşım `%83.45` olup sivil telefonlar `224.15` paket/koşum taşır. `12 araç + 8 sokak IoT` eklendiğinde ulaşım **`%88.78`'e** (`18+12` düğümde **`%89.23`**) yükselir ve sivil telefonlardaki ağ geçidi pil yükü **`%54–%59` azalır** (`224.15 → 102.65 / 91.45`).
 
-Full details: [`docs/RFC_BEACON84_ARCHITECTURE_EN.md`](docs/RFC_BEACON84_ARCHITECTURE_EN.md) · [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md).
-
----
-
-## 5. Where Others Can Reuse This Idea & Help Wanted
-
-- **Android / AOSP & Short-Range Radio Engineers:** Benchmark `BLE 5.0 Coded PHY (S=8)` vs `4×21B` legacy fragmentation and `Wi-Fi Aware` through reinforced concrete rubble.
-- **Automotive Telematics / AAOS & Micromobility Teams:** Explore emergency opt-in relay firmware for `112 eCall / TCU` modules (`SA515M/SA525M`, `NXP KW45/NCJ29D6`) and shared e-scooter fleets (`nRF52840 + Quectel BG95 LTE-M`).
-- **Cryptography & Anti-Abuse Reviewers:** Audit the `84-byte` v2 `Encrypt-then-MAC` hop-masking invariant and production `X25519 + HKDF-SHA256 + AES-256-GCM` + hardware attestation profile.
-- **Telecom & Disaster Researchers:** Model 3GPP `ACB` / `eDRX` baseband backoff coexistence and localized eUICC regulatory compliance.
-
-Open an issue using our [Open Collaboration template](.github/ISSUE_TEMPLATE/open_collaboration.md) or read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Detaylar: [`docs/CONCEPT_AND_ARCHITECTURE_TR.md`](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [`docs/RFC_IMDAT84_ARCHITECTURE_EN.md`](docs/RFC_IMDAT84_ARCHITECTURE_EN.md).
 
 ---
 
-## 6. Türkçe Proje Özeti ve Açık Çağrı
+## 5. İş Birliği ve Katkı Çağrısı
 
-**Beacon84**, yıkıcı depremler sonrasında çöken hücresel haberleşmeyi ek donanım gerektirmeden ayağa kaldırmak için tasarlanmış **açık, sıfır-güven (`84-byte`) bir acil durum mesh protokolüdür**. Yalnızca kendi bataryasına sahip mevcut dış mekan ve mobil donanımları birleştirir:
+- **Android / AOSP ve Kısa Menzil Radyo Mühendisleri:** Betonarme enkazda `BLE 5.0 Coded PHY (S=8)` vs `4×21B` parçalama ve `Wi-Fi Aware` kıyaslamaları.
+- **Otomotiv Telematiği / AAOS ve Mikromobilite Ekipleri:** `112 eCall / TCU` (`SA515M/SA525M`, `NXP KW45/NCJ29D6`) ve paylaşımlı e-scooter filoları (`nRF52840 + Quectel BG95 LTE-M`) için acil durum röle yazılımları.
+- **Kriptografi ve Suistimal Önleme İncelemecileri:** `84-bayt` v2 `Encrypt-then-MAC` maskeleme değişmezinin ve üretim `X25519 + HKDF-SHA256 + AES-256-GCM` + donanım doğrulama profilinin denetimi.
+- **Telekom ve Afet Araştırmacıları:** 3GPP `ACB` / `eDRX` baseband uyumu ve yerel `eUICC` regülasyon modelleri.
 
-- **Akıllı Telefonlar:** Kısa menzilli `BLE 5.0 Coded PHY` / `Wi-Fi Aware` röle zinciri ve işletim sistemi düzeyinde sinyalizasyon kontrolü (`Radio Diet`, `112` sesli arama açık).
-- **Park Halindeki Bağlı Araçlar (`VEHICLE_TCU`):** Zorunlu `112 eCall` hücresel modemi, tavan üstü *shark-fin* MIMO anten (`+18%` kule menzili), `12V / EV` batarya ve park halinde uyanık `BLE 5.x` dijital anahtar çipi.
-- **Bataryalı Sokak IoT Cihazları (`STREET_IOT`):** Paylaşımlı e-scooter filoları (`nRF52840` BLE + `Quectel BG95/BG77` LTE-M/NB-IoT + `350–550 Wh` batarya) ve güneş panelli belediye direkleri.
-
-### Gerçekçi Gece Depremi Bulguları (`1200m × 1200m`, `%65` bina içi, `45–65m` betonarme BLE kaçışı, `n=20`)
-- **Ulaşım Oranı:** `%31.86 → %88.78` (**`+56.92 puan`**, `p < 0.0001`; Birincil SOS **`%90.25`**)
-- **Tepe / Toplam RRC Yükü:** `44.40 → 13.25` (**`-%70.16`**) · `723.75 → 97.40` (**`-%86.54`**, `26.70` canlılık yoklaması dahil) · Aşırı yük adımı **`14.30 → 0.00`**
-- **Kanal Dağılımı (`249.95` pkt/koşum):** Araç TCU **`121.25`** (%48.5) + Telefon GW **`102.65`** + Sokak IoT **`16.00`** + Uydu NTN **`10.05`** (sıfır çift sayım)
-
-Ayrıntılı Türkçe rehber: [`docs/CONCEPT_AND_ARCHITECTURE_TR.md`](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · Çip listesi: [`docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md`](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · Katkı ve iş birliği için: [Open Collaboration şablonu](.github/ISSUE_TEMPLATE/open_collaboration.md).
+Geri bildirim veya iş birliği için [Açık İş Birliği şablonu](.github/ISSUE_TEMPLATE/open_collaboration.md) üzerinden issue açabilir veya [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasını inceleyebilirsiniz.
 
 ---
 
-## Repository Structure
+## 6. Depo Yapısı
 
 ```text
 ├── LICENSE                                      # Apache License 2.0
-├── NOTICE                                       # Attribution notice (Apache-2.0 §4(d))
-├── CITATION.cff                                 # Native GitHub citation metadata
-├── CONTRIBUTING.md                              # How to propose improvements or collaborate
-├── README.md                                    # Bilingual (EN/TR) open concept hub
+├── NOTICE                                       # Atıf bildirimi (Apache-2.0 §4(d))
+├── CITATION.cff                                 # GitHub akademik atıf meta verisi
+├── CONTRIBUTING.md                              # Katkı ve iş birliği rehberi
+├── README.md                                    # Türkçe birincil açık konsept merkezi (+ EN özet)
 ├── assets/
-│   └── beacon84-logo.svg                        # Beacon84 vector logo (dark/light friendly)
+│   └── imdat84-logo.svg                         # İmdat84 vektör logosu
 ├── docs/
-│   ├── RFC_BEACON84_ARCHITECTURE_EN.md          # Full English Engineering Design Doc / RFC
-│   ├── CONCEPT_AND_ARCHITECTURE_TR.md           # Full Turkish Concept & Architecture Guide
-│   ├── HARDWARE_CHIPSET_OFFLOAD_MATRIX.md       # Smartphone, Automotive & Street IoT Chip Matrix
-│   └── WIRE_PROTOCOL_84B_SPEC.md                # 84-byte v2 Encrypt-then-MAC Wire Spec
+│   ├── CONCEPT_AND_ARCHITECTURE_TR.md           # Türkçe konsept ve mimari rehberi
+│   ├── RFC_IMDAT84_ARCHITECTURE_EN.md           # İngilizce Mühendislik Tasarım Dokümanı / RFC
+│   ├── HARDWARE_CHIPSET_OFFLOAD_MATRIX.md       # Telefon, Araç ve Sokak IoT Çip Matrisi
+│   └── WIRE_PROTOCOL_84B_SPEC.md                # 84-Bayt v2 Encrypt-then-MAC Protokol Şartnamesi
 ├── test-vectors/
-│   └── beacon84_v2_vectors.json                 # Deterministic cross-platform golden test vectors
+│   └── imdat84_v2_vectors.json                  # Diller arası deterministik altın test vektörleri
 └── .github/ISSUE_TEMPLATE/
-    └── open_collaboration.md                    # Collaboration, review & research issue template
+    └── open_collaboration.md                    # İş birliği, inceleme ve araştırma şablonu
 ```
 
-## License & Citation
+---
 
-This specification and documentation set is licensed under the **[Apache License, Version 2.0](LICENSE)**. When referencing or adapting this architecture, please preserve attribution per [`NOTICE`](NOTICE) or use GitHub's **"Cite this repository"** button powered by [`CITATION.cff`](CITATION.cff).
+## 7. English Summary
+
+**İmdat84** is an open, Apache-2.0 licensed, **zero-trust 84-byte post-earthquake emergency mesh protocol** requiring zero extra consumer hardware. After major earthquakes, cellular networks collapse largely from `RACH/RRC` control-plane signaling storms, asymmetric carrier blackouts, and backhaul-cut "zombie towers." İmdat84 combines: (1) OS-level cellular signaling suppression (`Radio Diet`, keeping `112/911` voice untouched), (2) a `20-byte` end-to-end cloud liveness probe, (3) score-based election prioritizing **parked connected vehicles (`VEHICLE_TCU`: `112 eCall`, roof shark-fin MIMO, `12V/EV` battery)** and **battery-backed street IoT (`STREET_IOT`: e-scooters with `nRF52840 + LTE-M`)** over civilian phone batteries, and (4) an `84-byte` v2 `Encrypt-then-MAC` envelope supporting **keyless untrusted relay hop increments (`raw[9] & 0xF0`)** and `4×21B` legacy fragmentation.
+
+In an unbiased 20-run night-quake simulation (`1200m × 1200m`, `65%` indoor, concrete-attenuated BLE `45–65m`, `12` vehicles + `8` street IoT, tick-12 failover), SOS delivery rose from **`31.86%` to `88.78%`** (`+56.92 pp`, `p < 0.0001`), peak tower RRC dropped **`70.16%`**, total RRC attempts dropped **`86.54%`**, tower overload dropped **`14.30 → 0.00`**, and parked vehicles/street IoT offloaded `54%–59%` of civilian phone gateway burden. Full English RFC: [`docs/RFC_IMDAT84_ARCHITECTURE_EN.md`](docs/RFC_IMDAT84_ARCHITECTURE_EN.md) · Wire Spec: [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md) · Golden Test Vectors: [`test-vectors/imdat84_v2_vectors.json`](test-vectors/imdat84_v2_vectors.json).
+
+## Lisans ve Atıf / License & Citation
+
+Bu şartname ve dokümantasyon seti **[Apache License, Version 2.0](LICENSE)** ile lisanslanmıştır. Mimariden yararlanırken [`NOTICE`](NOTICE) dosyasındaki atfı koruyabilir veya [`CITATION.cff`](CITATION.cff) üzerinden GitHub **"Cite this repository"** düğmesini kullanabilirsiniz.

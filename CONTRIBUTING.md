@@ -1,29 +1,29 @@
-# Contributing to Beacon84 (Open Architecture & RFC)
+# İmdat84'e Katkı Sağlama (Açık Mimari & RFC)
 
-Thank you for exploring **Beacon84**! This repository is an open, Apache-2.0 licensed architecture proposal and engineering RFC—anyone is welcome to critique, extend, benchmark, or adapt it for humanitarian, academic, or OS-level work.
+**İmdat84** projesini incelediğiniz için teşekkürler! Bu depo, Apache-2.0 lisanslı açık bir mimari önerisi ve mühendislik RFC'sidir — insani yardım, akademik araştırma veya işletim sistemi düzeyinde geliştirme için herkes eleştirebilir, genişletebilir, kıyaslayabilir ve uyarlayabilir.
 
-## Ways You Can Help
+## Nasıl Katkı Sağlayabilirsiniz?
 
-1. **Critique the Protocol & Radio Assumptions**
-   - Identify edge cases in `BLE 5.0 Extended Advertising`, `Wi-Fi Aware`, or `RACH/RRC` backoff coexistence.
-   - Share empirical indoor/rubble RF attenuation measurements or battery-drain data.
-2. **Cryptography & Privacy Review**
-   - Review the `84-byte` v2 `Encrypt-then-MAC` hop-masking invariant in [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md).
-   - Propose refinements for `X25519` framing, ephemeral ID rotation, or anti-Sybil attestation.
-3. **Simulation & Modeling Improvements**
-   - Suggest more realistic urban mobility, building blockage, carrier-specific outage profiles, or 3GPP `ACB` comparisons.
-4. **Cross-Domain Adaptations**
-   - Share how the concept could assist search-and-rescue drones, municipal Wi-Fi relays, LoRa bridges, or campus emergency apps.
+1. **Protokol ve Radyo Varsayımlarını İnceleme**
+   - `BLE 5.0 Extended Advertising`, `Wi-Fi Aware` veya `RACH/RRC` geri çekilme uyumundaki uç durumları paylaşın.
+   - Gerçek bina içi/enkaz RF zayıflaması ölçümleri veya pil tüketim verileri ekleyin.
+2. **Kriptografi ve Gizlilik Denetimi**
+   - [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md) içindeki `84-bayt` v2 `Encrypt-then-MAC` hop-maskeleme değişmezini inceleyin.
+   - `X25519` çerçeveleme, geçici kimlik döndürme veya Sybil karşıtı donanım doğrulama önerileri sunun.
+3. **Simülasyon ve Modelleme Geliştirmeleri**
+   - Daha gerçekçi kentsel hareketlilik, bina engelleme, operatör bazlı kesinti profilleri veya 3GPP `ACB` kıyaslamaları önerin.
+4. **Alanlar Arası Uyarlamalar**
+   - Arama-kurtarma İHA'ları, belediye Wi-Fi röleleri, LoRa köprüleri veya kampüs acil durum uygulamaları için uyarlama fikirlerini paylaşın.
 
-## How to Participate
+## Katılım Süreci
 
-- Open an issue using the [Open Collaboration template](.github/ISSUE_TEMPLATE/open_collaboration.md).
-- For specification edits, fork the repo, keep changes concise and well-sourced (with peer-reviewed or official regulatory references where citing real-world data), and open a Pull Request.
-- Areas of particular value include `BLE 5.0 Coded PHY` / `4×21B` fragmentation testing, automotive `112 eCall / TCU` opt-in safety review, and shared e-scooter `LTE-M` relay modeling.
-- By contributing, you agree that your contributions will be licensed under the **[Apache License, Version 2.0](LICENSE)**.
+- [Açık İş Birliği şablonu](.github/ISSUE_TEMPLATE/open_collaboration.md) üzerinden yeni bir issue açın.
+- Şartname düzenlemeleri için depoyu forklayın, değişiklikleri özlü ve hakemli/resmi kaynaklara dayalı tutarak Pull Request gönderin.
+- Özellikle `BLE 5.0 Coded PHY` / `4×21B` parçalama testleri, otomotiv `112 eCall / TCU` gönüllü güvenlik incelemesi ve paylaşımlı e-scooter `LTE-M` röle modellemesi çok değerlidir.
+- Katkıda bulunarak katkılarınızın **[Apache License, Version 2.0](LICENSE)** kapsamında lisanslanmasını kabul etmiş olursunuz.
 
-## Ground Rules
+## Temel Kurallar
 
-- Keep discussions constructive, technical, and evidence-based.
-- Never submit private personal data, proprietary vendor secrets, or unverified disaster statistics.
-- Please do not use unsolicited `@mentions` of external organizations or maintainers; let the technical merits speak for themselves.
+- Tartışmaları yapıcı, teknik ve kanıta dayalı tutun.
+- Kesinlikle kişisel veri, ticari sır veya doğrulanmamış afet istatistiği göndermeyin.
+- Dış kurumlara veya kişilere istenmeyen `@mention` etiketlemeleri yapmayın; tekniğin kendisi konuşsun.

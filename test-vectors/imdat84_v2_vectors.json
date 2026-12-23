@@ -1,14 +1,14 @@
 {
-  "spec": "Beacon84-v2-84B",
+  "spec": "Imdat84-v2-84B",
   "warning": "PUBLIC TEST KEY ONLY — DO NOT USE IN PRODUCTION.",
   "byte_order": "big-endian",
   "frame_size_bytes": 84,
   "kdf": {
-    "enc_domain_tag": "Beacon84-v2-ENC",
-    "mac_domain_tag": "Beacon84-v2-MAC",
+    "enc_domain_tag": "Imdat84-v2-ENC",
+    "mac_domain_tag": "Imdat84-v2-MAC",
     "master_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
-    "k_enc_hex": "1a3cd885d02a186386106aca08f3e3ce6a5a9e8cc3a0b447438de1d07ca94d5f",
-    "k_mac_hex": "777f319c4513f5c6decf1c84dfb578e73c62741b9bbc4885faa50c4c1c84bc9c"
+    "k_enc_hex": "b4f9d232f47a389864187f5cdf6dc5ad3c0f6a78f1a1b55074073e1ada248bae",
+    "k_mac_hex": "e88b741ab5c48f84e1cd99b37f6039e34b0eadb26f12f91067029cdb567b4ed0"
   },
   "vectors": [
     {
@@ -27,11 +27,11 @@
         "note_utf8": "TRAPPED 2ND FLOOR 2 PEOPLE"
       },
       "nonce_13_hex": "23a1b2c3d4e5f6071869480b70",
-      "ciphertext_54_hex": "7a6c9c6c41877b6ddbf9b596ca5e74b4f514aece84f6659ba929e947df377b673055a59e591b662f6e445866ef077598cdecc07a770a",
-      "auth_mac_16_hex": "819b298bc775ca99bfb9b55e1a38014c",
-      "frame_hex": "23a1b2c3d4e5f60718b069480b707a6c9c6c41877b6ddbf9b596ca5e74b4f514aece84f6659ba929e947df377b673055a59e591b662f6e445866ef077598cdecc07a770a819b298bc775ca99bfb9b55e1a38014c",
+      "ciphertext_54_hex": "428b5891e2510ba25f23407aa1b2dea8bf8d11a2eef677aeea1495070a9bbfcc7b66ecb705760c4ff1744577edaa3e4520d2c407a7f2",
+      "auth_mac_16_hex": "900043f5f38326fe424a30394b6d0a09",
+      "frame_hex": "23a1b2c3d4e5f60718b069480b70428b5891e2510ba25f23407aa1b2dea8bf8d11a2eef677aeea1495070a9bbfcc7b66ecb705760c4ff1744577edaa3e4520d2c407a7f2900043f5f38326fe424a30394b6d0a09",
       "hop_incremented_target": 3,
-      "hop_incremented_frame_hex": "23a1b2c3d4e5f60718b369480b707a6c9c6c41877b6ddbf9b596ca5e74b4f514aece84f6659ba929e947df377b673055a59e591b662f6e445866ef077598cdecc07a770a819b298bc775ca99bfb9b55e1a38014c",
+      "hop_incremented_frame_hex": "23a1b2c3d4e5f60718b369480b70428b5891e2510ba25f23407aa1b2dea8bf8d11a2eef677aeea1495070a9bbfcc7b66ecb705760c4ff1744577edaa3e4520d2c407a7f2900043f5f38326fe424a30394b6d0a09",
       "expected_mac_valid": true
     },
     {
@@ -50,11 +50,11 @@
         "note_utf8": "GÜVENDEYİM - AİLE İYİ"
       },
       "nonce_13_hex": "20112233445566778869480c9c",
-      "ciphertext_54_hex": "c91286be61e2f30d6e5646c5a068c5995ae1d3cb648558b86011ff88ffeeee2d253f6fd95b5ded5917e51b44e55c34377d3af5be685d",
-      "auth_mac_16_hex": "236c931f462a214f562e8ba04a88bacb",
-      "frame_hex": "201122334455667788f069480c9cc91286be61e2f30d6e5646c5a068c5995ae1d3cb648558b86011ff88ffeeee2d253f6fd95b5ded5917e51b44e55c34377d3af5be685d236c931f462a214f562e8ba04a88bacb",
+      "ciphertext_54_hex": "6d98ce528e48ccc1097ce9220cd9261e05e9c5d8260d4aca4088f3d8eb2bbab1b28861dd49666d399ddec40b36f6bb39e3f8c34447ce",
+      "auth_mac_16_hex": "03d6ffa2d1b1e427f969bd53d312a83d",
+      "frame_hex": "201122334455667788f069480c9c6d98ce528e48ccc1097ce9220cd9261e05e9c5d8260d4aca4088f3d8eb2bbab1b28861dd49666d399ddec40b36f6bb39e3f8c34447ce03d6ffa2d1b1e427f969bd53d312a83d",
       "hop_incremented_target": 1,
-      "hop_incremented_frame_hex": "201122334455667788f169480c9cc91286be61e2f30d6e5646c5a068c5995ae1d3cb648558b86011ff88ffeeee2d253f6fd95b5ded5917e51b44e55c34377d3af5be685d236c931f462a214f562e8ba04a88bacb",
+      "hop_incremented_frame_hex": "201122334455667788f169480c9c6d98ce528e48ccc1097ce9220cd9261e05e9c5d8260d4aca4088f3d8eb2bbab1b28861dd49666d399ddec40b36f6bb39e3f8c34447ce03d6ffa2d1b1e427f969bd53d312a83d",
       "expected_mac_valid": true
     },
     {
@@ -63,7 +63,7 @@
       "base_vector_id": "trapped_istanbul_hop0_to_hop3",
       "flipped_byte_index": 20,
       "xor_mask_hex": "01",
-      "frame_hex": "23a1b2c3d4e5f60718b069480b707a6c9c6c41877a6ddbf9b596ca5e74b4f514aece84f6659ba929e947df377b673055a59e591b662f6e445866ef077598cdecc07a770a819b298bc775ca99bfb9b55e1a38014c",
+      "frame_hex": "23a1b2c3d4e5f60718b069480b70428b5891e2510aa25f23407aa1b2dea8bf8d11a2eef677aeea1495070a9bbfcc7b66ecb705760c4ff1744577edaa3e4520d2c407a7f2900043f5f38326fe424a30394b6d0a09",
       "expected_mac_valid": false
     }
   ]

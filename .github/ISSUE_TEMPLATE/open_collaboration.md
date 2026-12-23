@@ -1,24 +1,24 @@
 ---
-name: Open Collaboration / RFC Feedback
-about: Propose improvements, share RF/field feedback, or discuss adapting Beacon84 for disaster response
-title: "[RFC Feedback] "
+name: Açık İş Birliği / RFC Geri Bildirimi
+about: İmdat84 için iyileştirme önerin, RF/saha ölçümü paylaşın veya afet haberleşmesi iş birliğini başlatın
+title: "[RFC Geri Bildirimi] "
 labels: discussion
 assignees: ""
 ---
 
-## Topic Area
-- [ ] OS Cellular Radio Diet / RACH-RRC backoff
-- [ ] BLE / Wi-Fi Aware / Mesh routing & battery life
-- [ ] 84-byte wire protocol / Cryptography / Privacy
-- [ ] Parked connected vehicle (`112 eCall / TCU`) / Street IoT (`LTE-M`) / Satellite NTN / DTN couriers
-- [ ] Disaster-response / Search-and-Rescue field adaptation
-- [ ] Documentation / Translation / Citation
+## Konu Alanı
+- [ ] OS Hücresel Radyo Diyeti / RACH-RRC geri çekilmesi
+- [ ] BLE / Wi-Fi Aware / Mesh yönlendirme ve pil ömrü
+- [ ] 84-bayt tel protokolü / Kriptografi / Gizlilik
+- [ ] Park halindeki bağlı araç (`112 eCall / TCU`) / Sokak IoT (`LTE-M`) / Uydu NTN / DTN kuryeleri
+- [ ] Afet müdahalesi / Arama-Kurtarma saha uyarlaması
+- [ ] Dokümantasyon / Çeviri / Atıf
 
-## Summary
-<!-- Describe your idea, critique, measurement, or question clearly. -->
+## Özet
+<!-- Fikrinizi, eleştirinizi, ölçümünüzü veya sorunuzu kısaca açıklayın. -->
 
-## Technical Context or References
-<!-- Optional: link peer-reviewed papers, 3GPP/IEEE specs, regulatory reports, or test notes. -->
+## Teknik Bağlam veya Kaynaklar
+<!-- İsteğe bağlı: hakemli makaleler, 3GPP/IEEE şartnameleri, resmi kurum raporları veya test notları. -->
 
-## How Can We Collaborate?
-<!-- Let others know if you'd like to review a PR, share benchmarks, or co-author an RFC section. -->
+## Nasıl İş Birliği Yapabiliriz?
+<!-- PR incelemesi, benchmark paylaşımı veya ortak RFC bölümü yazımı gibi tercihlerinizi belirtin. -->
