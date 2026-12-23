@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/imdat84-logo.svg" alt="İmdat84 — Sıfır-Güven 84-Bayt Acil Durum Mesh Protokolü" width="540" />
+  <img src="assets/imdat84-logo.svg" alt="İmdat84 — Uçtan Uca Şifreli 84-Bayt Acil Durum Mesh Protokolü" width="540" />
 </p>
 
 <p align="center">
@@ -10,9 +10,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Katkıya-Açık-7e22ce.svg" alt="Katkıya Açık" /></a>
 </p>
 
-> **Sıfır ek donanım maliyetli, açık kaynaklı afet mesh protokolü:** Büyük depremler sonrasında çöken hücresel haberleşmede sıradan akıllı telefonları, **park halindeki bağlı araçları (`112 eCall / TCU`)** ve **bataryalı sokak IoT düğümlerini (paylaşımlı e-scooter ve güneş panelli belediye direkleri)** kendi kendini onaran, sıfır-güvenli (`zero-trust`) bir acil durum kurtarma ağına dönüştürür.
+> **Sıfır ek donanım maliyetli, açık kaynaklı afet mesh protokolü:** Büyük depremler sonrasında çöken hücresel haberleşmede sıradan akıllı telefonları, **park halindeki bağlı araçları (`112 eCall / TCU`)** ve **bataryalı sokak IoT düğümlerini (paylaşımlı e-scooter ve güneş panelli belediye direkleri)** kendi kendini onaran, uçtan uca şifreli bir acil durum kurtarma ağına dönüştürür.
 
-**Hızlı Erişim:** [Neden Çöker?](#1-altın-72-saatte-şebekeler-neden-çöker) · [İmdat84'ün 6 İlkesi](#2-temel-fikir-altı-maddede-i̇mdat84) · [84-Bayt Protokol Şartnamesi](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Altın Test Vektörleri](test-vectors/imdat84_v2_vectors.json) · [Donanım Çip Matrisi](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [English RFC](docs/RFC_IMDAT84_ARCHITECTURE_EN.md) · [English Summary](#7-english-summary)
+**Hızlı Erişim:** [Neden Çöker?](#1-altın-72-saatte-şebekeler-neden-çöker) · [İmdat84'ün 6 İlkesi](#2-temel-fikir-altı-maddede-i̇mdat84) · [84-Bayt Protokol Şartnamesi](docs/WIRE_PROTOCOL_84B_SPEC.md) · [Referans Test Vektörleri](test-vectors/imdat84_v2_vectors.json) · [Donanım Çip Matrisi](docs/HARDWARE_CHIPSET_OFFLOAD_MATRIX.md) · [Türkçe Detaylı Rehber](docs/CONCEPT_AND_ARCHITECTURE_TR.md) · [English RFC](docs/RFC_IMDAT84_ARCHITECTURE_EN.md) · [English Summary](#7-english-summary)
 
 ---
 
@@ -35,9 +35,9 @@ Afet tıbbı literatürü (WHO, FEMA, UN INSARAG, **Macintyre vd., 2006**) ilk *
 
 1. **İşletim Sistemi Hücresel Radyo Diyeti (`OS Radio Diet` — Yalnızca Seviye 2/3):** Doğrulanmış büyük bir sarsıntı tetikleyicisinin ardından işletim sistemi / Play Services / OEM katmanı, yaprak cihazlardaki gereksiz hücresel yeniden bağlanma fırtınalarını kısar (`112`/`911` acil sesli aramaları kesinlikle açık kalır) ve durum bildirimlerini kısa menzilli `BLE 5.0 Coded PHY` / `Wi-Fi Aware` katmanına aktarır. *(Gerçekçi sınır: Standart bir Seviye 1 Play Store APK'sı baseband RRC fırtınasını susturamaz.)*
 2. **20-Bayt Uçtan Uca Canlılık Yoklaması:** Aday ağ geçitleri (telefon, bağlı araç ve sokak IoT) yalnızca RF sinyal çubuğuna değil *gerçek bulut erişilebilirliğine* (`GET /health`) bakar; fiberi kopuk zombi kuleler elenir.
-3. **Puan Tabanlı Süper-Düğüm Seçimi ve Sokak Önceliği:** Her yerel kümede en uygun tek düğüm aktif **Ağ Geçidi (`Skor S`)** olur. Sivil telefon pillerini korumak için dış mekanda bataryası güçlü **park halindeki bağlı araçlara (`VEHICLE_TCU`)** ve **paylaşımlı e-scooter / güneş panelli sokak IoT cihazlarına (`STREET_IOT`)** öncelik verilir; güçlü komşular sessiz `Standby` sıcak yedeğe geçer.
+3. **Puan Tabanlı Süper-Düğüm Seçimi ve Sokak Önceliği:** Her yerel kümede en uygun tek düğüm aktif **Ağ Geçidi (`Skor S`)** olur. Sivil telefon pillerini korumak için dış mekanda bataryası güçlü **park halindeki bağlı araçlara (`VEHICLE_TCU`)** ve **paylaşımlı e-scooter / güneş panelli sokak IoT cihazlarına (`STREET_IOT`)** öncelik verilir; güçlü komşular sessiz `Standby` yedekte bekler.
 4. **Çapraz Operatör, Betonarme Kaçışı ve Faz-3 Uydu NTN:** Bina içi ve enkaz altındaki telefonlar betonarmeden kısa çoklu sıçramalarla (`45–65 m` BLE kaçış yarıçapı) sokaktaki araçlara, IoT düğümlerine veya *çalışan herhangi bir operatördeki* (BTK uyumlu yerel eUICC) açık hava telefonlarına ulaşır. Geçit, **35 ayrı RRC bağlantısı** yerine `35 × 84 B ≈ 2,9 KB` veriyi **tek RRC oturumunda** yollar.
-5. **Sıfır-Güven 84-Bayt v2 `Encrypt-then-MAC` Zarfı:** Koordinatlar ve tıbbi not gönderici telefondan çıkmadan şifrelenir. Ara röleler (telefon, araç veya e-scooter) düz metni göremez ama anahtar gerektirmeyen `hop_count` alanını (`raw[9] & 0x0F`) güvenle artırabilir. Tam şartname: [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md). Bütçe BLE 4.2 çiplerinde (`MT6631`, `Unisoc`) çerçeve **`4 × 21 B` legacy parçalama** ile bölünür.
+5. **Uçtan Uca Şifreli 84-Bayt v2 `Encrypt-then-MAC` Zarfı:** Koordinatlar ve tıbbi not gönderici telefondan çıkmadan şifrelenir. Ara röleler (telefon, araç veya e-scooter) düz metni göremez ama anahtar gerektirmeyen `hop_count` alanını (`raw[9] & 0x0F`) güvenle artırabilir. Tam şartname: [`docs/WIRE_PROTOCOL_84B_SPEC.md`](docs/WIRE_PROTOCOL_84B_SPEC.md). Bütçe BLE 4.2 çiplerinde (`MT6631`, `Unisoc`) çerçeve **`4 × 21 B` legacy parçalama** ile bölünür.
 6. **Otomatik Devralma (`Failover`) ve DTN Kurtarma Adaları:** Telefon geçidi `%18` pilin altına düşer veya kapanırsa en güçlü `Standby` yedek otomatik devralır. Dış bağlantısı tamamen kopuk enkaz kümeleri şifreli zarfları (`Store-and-Forward DTN`) önbellekte tutar; geçen ilk kurtarma ekibi, araç veya İHA veriyi canlı ağa taşır.
 
 ```mermaid
@@ -53,7 +53,7 @@ flowchart TD
     CandPhone -->|"Donanım Sınıfı + RSRP + Pil"| Elect
 
     Elect -->|"Kazanan (Hop = 0)"| GW["Aktif Ağ Geçidi Küme Başı"]
-    Elect -->|"Bastırılan Komşu"| SB["Standby Sıcak Yedek"]
+    Elect -->|"Bastırılan Komşu"| SB["Standby Hazır Yedek"]
 
     Leaf -->|"84B E2EE (veya 4x21B Parçalama)"| Relay["Çoklu Sıçrama Rölesi (Telefon / IoT, Anahtarsız)"]
     Relay --> GW
@@ -81,7 +81,7 @@ Doğr.:  |<------------------- HMAC-SHA256 girişi (byte[9] & 0xF0 ile maskeli) 
                                       *anahtarsız ara röleler artırabilir (0..15)
 ```
 
-Diller arası deterministik altın test vektörleri (`hop++` ve bit bozulması reddi dahil): [`test-vectors/imdat84_v2_vectors.json`](test-vectors/imdat84_v2_vectors.json).
+Diller arası deterministik referans test vektörleri (`hop++` ve bit bozulması reddi dahil): [`test-vectors/imdat84_v2_vectors.json`](test-vectors/imdat84_v2_vectors.json).
 
 ---
 
@@ -91,7 +91,7 @@ Diller arası deterministik altın test vektörleri (`hop++` ve bit bozulması r
 | :--- | :--- | :--- | :--- |
 | **3GPP ProSe / U2N Relay** (Rel-13..18) | `PC5` sidelink röle UE | Resmi telekom standardı | Operatör çekirdeği ve modem desteği ister; rakip operatörler arası köprü ve araç/e-scooter rölesi sunmaz |
 | **`00000JAPAN`** | Operatörler açık Wi-Fi SSID açar | Sıfır ayarlı erişim noktası | Yalnızca sokak AP'leri; şifresizdir; QoS süzmesi yoktur |
-| **Serval Mesh / Bridgefy** | Uygulama katmanı BLE / Wi-Fi Direct | Sahada denenmiş off-grid mesajlaşma | Soğuk başlangıç sorunu; OS RRC fırtınasını bastıramaz |
+| **Serval Mesh / Bridgefy** | Uygulama katmanı BLE / Wi-Fi Direct | Sahada denenmiş off-grid mesajlaşma | Ön kurulum zorunluluğu; OS RRC fırtınasını bastıramaz |
 | **Project OWL / Meshtastic** | Özel güneş enerjili LoRa donanımı | Kilometrelerce şebekesiz menzil | Sivillerin yanında taşımadığı harici LoRa cihazı gerektirir |
 | **Android Uydu SOS (NTN)** | Doğrudan uydu acil durum akışı | %100 karasal çöküşte çalışır | Bina içi/enkazda çalışmaz; 3. parti HTTP toplu aktarımına açık değildir |
 | **İmdat84 (Bu RFC)** | OS Radio Diet + `BLE 5 Coded PHY` + `84B E2EE` + Araç TCU / Sokak IoT | Sıfır ek donanım; bataryalı dış düğümler | Sinyal bastırma, betonarme yönlendirme, operatör köprüsü ve DTN'i birleştirir |
@@ -147,7 +147,7 @@ Geri bildirim veya iş birliği için [Açık İş Birliği şablonu](.github/IS
 │   ├── HARDWARE_CHIPSET_OFFLOAD_MATRIX.md       # Telefon, Araç ve Sokak IoT Çip Matrisi
 │   └── WIRE_PROTOCOL_84B_SPEC.md                # 84-Bayt v2 Encrypt-then-MAC Protokol Şartnamesi
 ├── test-vectors/
-│   └── imdat84_v2_vectors.json                  # Diller arası deterministik altın test vektörleri
+│   └── imdat84_v2_vectors.json                  # Diller arası deterministik referans test vektörleri
 └── .github/ISSUE_TEMPLATE/
     └── open_collaboration.md                    # İş birliği, inceleme ve araştırma şablonu
 ```

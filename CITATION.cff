@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Bu açık mimariye, RFC dokümanına veya 84-baytlık protokole akademik ya da afet teknolojisi çalışmalarında atıf yapmak için aşağıdaki bilgileri kullanabilirsiniz."
-title: "İmdat84: Akıllı Telefonlar, Bağlı Araçlar ve Sokak IoT Üzerinden Sıfır-Güven 84-Bayt Acil Durum Mesh Protokolü"
+title: "İmdat84: Akıllı Telefonlar, Bağlı Araçlar ve Sokak IoT Üzerinden Uçtan Uca Şifreli 84-Bayt Acil Durum Mesh Protokolü"
 authors:
   - alias: "yagiz-eymen"
 license: "Apache-2.0"

@@ -1,8 +1,8 @@
-İmdat84 — Sıfır-Güven 84-Bayt Acil Durum Mesh Protokolü (Açık Mimari & RFC)
+İmdat84 — Uçtan Uca Şifreli 84-Bayt Acil Durum Mesh Protokolü (Açık Mimari & RFC)
 Copyright 2026 yagiz-eymen
 
 Özgün hibrit akıllı telefon, park halindeki bağlı araç (112 eCall/TCU) ve
 bataryalı sokak IoT acil durum ağ geçidi seçim mimarisi, işletim sistemi
 hücresel sinyalizasyon bastırma ("Radio Diet") modeli ve 84-bayt v2
-Encrypt-then-MAC sıfır-güven mesh protokol şartnamesi şu depoda başlatılmıştır:
+Encrypt-then-MAC uçtan uca şifreli mesh protokol şartnamesi şu depoda başlatılmıştır:
 https://github.com/yagiz-eymen/imdat84

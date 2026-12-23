@@ -9,7 +9,7 @@ assignees: ""
 ## Konu Alanı
 - [ ] OS Hücresel Radyo Diyeti / RACH-RRC geri çekilmesi
 - [ ] BLE / Wi-Fi Aware / Mesh yönlendirme ve pil ömrü
-- [ ] 84-bayt tel protokolü / Kriptografi / Gizlilik
+- [ ] 84-bayt ikili iletişim protokolü / Kriptografi / Gizlilik
 - [ ] Park halindeki bağlı araç (`112 eCall / TCU`) / Sokak IoT (`LTE-M`) / Uydu NTN / DTN kuryeleri
 - [ ] Afet müdahalesi / Arama-Kurtarma saha uyarlaması
 - [ ] Dokümantasyon / Çeviri / Atıf
